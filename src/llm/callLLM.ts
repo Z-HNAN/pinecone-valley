@@ -31,6 +31,8 @@ export function getLLMRuntimeInfo(): { mode: 'mock' | 'real'; model: string } {
   }
 }
 
+let scheduledRequests = 0
+
 export async function callLLM(prompt: string, options: CallLLMOptions = {}): Promise<string> {
   if (isMockMode()) {
     throw new Error('callLLM should not be called directly in mock mode')
@@ -45,6 +47,9 @@ export async function callLLM(prompt: string, options: CallLLMOptions = {}): Pro
   const model = process.env.LLM_MODEL ?? 'deepseek-flash'
   const name = options.name ?? 'unnamed'
   for (let attempt = 1; attempt <= 2; attempt += 1) {
+    if (process.env.PINECONE_SCHEDULED === 'true' && ++scheduledRequests > 24) {
+      throw new Error('Scheduled model request limit reached')
+    }
     const startedAt = performance.now()
     try {
       const response = await fetch(`${baseUrl}/chat/completions`, {

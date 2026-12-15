@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{--ink:#473b2c;--green:#365845;--rust:#a14e27;--rule:#dcd4bf;--paper:#faf6eb}
+body{margin:auto;padding:0 5%;max-width:1170px;color:var(--ink);background:var(--paper);font:16px/1.9 system-ui,sans-serif}
+header,footer,nav,.row,.paging{display:flex;justify-content:space-between;align-items:center;gap:1em}
+header,footer{padding:24px 0;border-bottom:1px solid var(--rule)}
+footer{margin-top:48px;border-top:1px solid var(--rule);border-bottom:0;color:#756750;font-size:13px}
+a{color:var(--green);text-decoration:none}
+nav{gap:2em}
+nav a{border-bottom:2px solid transparent;padding:4px 0}
+a:hover,a[aria-current]{color:var(--rust);border-color:currentColor}
+.brand,h1,h2,h3{font-family:Georgia,"Songti SC","Noto Serif CJK SC",serif;color:var(--green);line-height:1.4}
+.brand{font-weight:bold;font-size:24px;letter-spacing:.1em}
+.brand small{font-size:15px;color:var(--rust);letter-spacing:.04em}
+#clock,.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;color:var(--rust)}
+#clock{text-align:center;margin:30px 0 22px}
+h1{font-size:clamp(28px,4vw,42px);margin:10px 0 20px}
+h2{margin:36px 0 18px}
+.hero{display:grid;grid-template-columns:38% 1fr;gap:5%;align-items:center;padding:0 5% 20px}
+.logo{width:100%;mix-blend-mode:multiply}
+.button{display:inline-block;border-radius:30px;padding:8px 22px;background:var(--green);color:white;margin-top:8px}
+.button:hover{background:#724529;color:white}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{padding-bottom:14px;border-bottom:1px solid var(--rule)}
+.card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:100% 100% 5px 5px}
+.card h3{font-size:24px;margin:14px 0 4px}
+.card p{font-size:15px;margin:6px 0}
+.card small,.row small{color:var(--rust)}
+.row{padding:16px 2px;border-top:1px solid var(--rule);line-height:1.6}
+.row strong{flex:1}
+article,.list{max-width:730px;margin:auto}
+article{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:18px;line-height:2.15}
+article h1{text-align:center;margin-bottom:30px}
+article p{white-space:pre-line}
+article img,.map{width:100%;border-radius:12px}
+.paging{font-size:14px;margin:30px 0}
+.map{background:#eee8ce}
+@media(max-width:720px){
+ header{flex-direction:column;padding:16px 0 8px;gap:8px}
+ nav{width:100%;gap:0;font-size:15px}
+ .hero{display:flex;flex-direction:column;text-align:center;padding:0 0 24px}
+ .logo{width:190px}
+ #clock{font-size:12px;margin:20px 0 14px}
+ .grid{grid-template-columns:1fr;gap:16px}
+ .card img{width:34%;float:left;margin:0 16px 6px 0}
+ .card h3{margin-top:0;font-size:21px}
+ .row{font-size:15px;gap:.7em}
+ article{font-size:17px}
+}

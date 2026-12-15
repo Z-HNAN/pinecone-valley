@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-label="松果谷散步示意图">
+<defs>
+ <g id="pine"><path d="M0 15v-25" stroke="#8d603f" stroke-width="5"/><path fill="#62815e" d="M0 -61l-18 37h7l-13 22h48L11 -24h7Z"/><path fill="#416148" d="M0 -61v59h24L11 -24h7Z"/></g>
+ <g id="woods"><use href="#pine" x="-28"/><use href="#pine" y="-18"/><use href="#pine" x="24" y="8"/></g>
+ <path id="water" d="M310 -35C40 90 330 192 50 400" fill="none"/>
+</defs>
+<rect width="900" height="360" fill="#ece7c9"/>
+<path fill="#d1dcb4" d="M0 60Q185 -30 323 92T620 95T910 70V0H0ZM0 320Q230 225 400 305T900 207V360H0Z"/>
+<use href="#water" stroke="#fff6df" stroke-width="86"/><use href="#water" stroke="#91bdba" stroke-width="69"/>
+<use href="#water" stroke="#c9e1d6" stroke-width="3" stroke-dasharray="22 18"/>
+<path d="M33 187Q280 154 385 117T612 179T920 302" stroke="#fff8e4" stroke-width="26" fill="none"/>
+<path d="M140 176l102 -9" stroke="#955d37" stroke-width="46"/><path d="M142 176l100 -9" stroke="#d3a16d" stroke-width="40" stroke-dasharray="11 3"/>
+<use href="#woods" x="78" y="110"/><use href="#woods" x="324" y="300"/><use href="#woods" x="576" y="80"/><use href="#woods" x="833" y="139"/><use href="#pine" x="42" y="291"/><use href="#pine" x="536" y="340"/>
+<g transform="translate(421 81)"><path fill="#9a5939" d="M20 -54h16v35H20z"/><path fill="#e2ae70" d="M-44 -11L0 -45 44 -11V44H-44Z"/><path stroke="#a24d2c" stroke-width="14" fill="none" d="M-57 -5L0 -49 57 -5"/><path fill="#69472e" d="M-10 44V19a10 10 0 0 1 20 0v25Z"/><path fill="#fff2b1" d="M-36 6h16v21h-16zM20 6h16v21H20Z"/></g>
+<g transform="translate(679 217)"><ellipse rx="88" ry="29" fill="#d8c5a0"/><path d="M-42 0v-83M42 0v-83M-59 -75H59" stroke="#825635" stroke-width="9"/><path d="M-26 -75v34M0 -75v55M26 -75v34" stroke="#855832" stroke-width="3"/><path d="M-39 -41q13 -37 26 0ZM-13 -20q13 -37 26 0ZM13 -41q13 -37 26 0Z" fill="#be7627"/></g>
+<g text-anchor="middle" font-family="serif" font-size="27" font-weight="bold" fill="#393922" stroke="#fff7df" stroke-width="7" paint-order="stroke"><text x="200" y="239">河边</text><text x="421" y="166">面包店</text><text x="679" y="278">风铃广场</text></g>
+</svg>

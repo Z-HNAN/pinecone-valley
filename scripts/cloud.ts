@@ -15,7 +15,9 @@ if (action === 'init') {
   await initializeWorld({ ...paths, seedsRoot: path.join(projectRoot, 'seeds'), seedId: stringOption(args, 'seed', true)! })
   await initializeAutomation(paths)
 } else if (action !== 'status') {
+  const scheduled = env.PINECONE_SCHEDULED === 'true'
   await cloudStep({
+    force: scheduled && action === 'tick',
     propose: async selected => {
       try {
         await proposeNotes(selected)
@@ -26,7 +28,7 @@ if (action === 'init') {
     },
     paths, everyHours: Number(env.RUN_EVERY_HOURS ?? 24),
     noteAfterDays: Number(env.NOTE_AFTER_WORLD_DAYS ?? 10),
-    stopAfterDays: Number(env.MAX_WORLD_DAYS ?? 40),
+    stopAfterDays: scheduled ? undefined : Number(env.MAX_WORLD_DAYS ?? 40),
   }, action, env.REVIEW_TICKET ?? '', Number(env.REVIEW_HOURS ?? 48), env.REVIEW_POLICY ?? 'skip', env.REF_IMAGE)
 }
 const current = await inbox(paths)
