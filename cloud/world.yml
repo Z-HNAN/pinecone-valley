@@ -1,0 +1,60 @@
+name: Pinecone Valley
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        options: [status, init, tick, '1', '2', '3', skip, retry]
+        default: status
+        required: true
+      ticket:
+        description: Review ticket from latest summary
+        type: string
+      image:
+        description: Use resident PNG from R2
+        type: boolean
+permissions:
+  contents: read
+concurrency:
+  group: pinecone-world
+  cancel-in-progress: false
+jobs:
+  world:
+    if: github.event.repository.private && github.ref_name == github.event.repository.default_branch && (github.event_name == 'workflow_dispatch' || vars.ENABLED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Restore, process one action and save
+        env:
+          ACTION: ${{ inputs.action || 'tick' }}
+          REVIEW_TICKET: ${{ inputs.ticket }}
+          WITH_IMAGE: ${{ inputs.image }}
+          WORLD_ID: ${{ vars.WORLD_ID }}
+          SEED_ID: ${{ vars.SEED_ID }}
+          REVIEW_POLICY: ${{ vars.REVIEW_POLICY || 'skip' }}
+          REVIEW_HOURS: ${{ vars.REVIEW_HOURS || '48' }}
+          RUN_EVERY_HOURS: ${{ vars.RUN_EVERY_HOURS || '24' }}
+          NOTE_AFTER_WORLD_DAYS: ${{ vars.NOTE_AFTER_WORLD_DAYS || '10' }}
+          MAX_WORLD_DAYS: ${{ vars.MAX_WORLD_DAYS || '40' }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+          AWS_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          AWS_REQUEST_CHECKSUM_CALCULATION: when_required
+          AWS_RESPONSE_CHECKSUM_VALIDATION: when_required
+          LLM_MODE: real
+          LLM_MODEL: ${{ vars.LLM_MODEL }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          if [[ $ACTION == tick || $ACTION == retry ]]; then
+            : "${LLM_MODEL:?}" "${DEEPSEEK_API_KEY:?}"
+          fi
+          bash cloud/run.sh

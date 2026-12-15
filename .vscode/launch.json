@@ -1,0 +1,52 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Debug Day (mock)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--experimental-strip-types"],
+      "program": "${workspaceFolder}/scripts/run-day.ts",
+      "args": ["--data-root", "${input:dataRoot}", "--world", "${input:worldId}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "env": {
+        "LLM_MODE": "mock",
+        "LOG_LEVEL": "trace",
+        "LOG_COLOR": "true"
+      }
+    },
+    {
+      "name": "Debug Day (from .env)",
+      "type": "node",
+      "request": "launch",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["--experimental-strip-types"],
+      "program": "${workspaceFolder}/scripts/run-day.ts",
+      "args": ["--data-root", "${input:dataRoot}", "--world", "${input:worldId}"],
+      "cwd": "${workspaceFolder}",
+      "console": "integratedTerminal",
+      "skipFiles": ["<node_internals>/**"],
+      "envFile": "${workspaceFolder}/.env",
+      "env": {
+        "LOG_LEVEL": "trace",
+        "LOG_COLOR": "true"
+      }
+    }
+  ],
+  "inputs": [
+    {
+      "id": "dataRoot",
+      "type": "promptString",
+      "description": "外部松果谷 data root 的绝对路径"
+    },
+    {
+      "id": "worldId",
+      "type": "promptString",
+      "description": "要运行的 world ID",
+      "default": "preview-town"
+    }
+  ]
+}

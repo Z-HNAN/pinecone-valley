@@ -1,0 +1,28 @@
+{
+  "name": "pinecone-valley",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "analyze": "node --experimental-strip-types scripts/analyze.ts",
+    "analyze:voice": "node --experimental-strip-types scripts/analyze-voice.ts",
+    "art-prompt": "node --experimental-strip-types scripts/art-prompt.ts",
+    "art-brief": "node --experimental-strip-types scripts/art-brief.ts",
+    "day": "node --experimental-strip-types scripts/run-day.ts",
+    "doctor": "node --experimental-strip-types scripts/world-doctor.ts",
+    "note:propose": "node --experimental-strip-types scripts/note-propose.ts",
+    "note:approve": "node --experimental-strip-types scripts/note-approve.ts",
+    "regression": "node --experimental-strip-types scripts/regression.ts",
+    "status": "node --experimental-strip-types scripts/status.ts",
+    "suggest-note-prompt": "node --experimental-strip-types scripts/suggest-note-prompt.ts",
+    "test": "node --experimental-strip-types --test \"src/**/*.test.ts\"",
+    "world:init": "node --experimental-strip-types scripts/world-init.ts",
+    "world:deploy": "node --experimental-strip-types scripts/world-deploy.ts",
+    "world:git-init": "node --experimental-strip-types scripts/world-git-init.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.0"
+  }
+}

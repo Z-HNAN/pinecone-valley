@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "day": 0,
+  "year": 1,
+  "season": "spring",
+  "dayOfSeason": 0,
+  "weather": "晴",
+  "residents": [
+    {
+      "id": "momo",
+      "name": "小狐",
+      "species": "狐狸",
+      "personality": "好奇、慢热、喜欢收集自然物",
+      "job": "自然物收集者",
+      "description": "常带着一本旧笔记本，会把叶子、果壳和小石头夹在里面。"
+    },
+    {
+      "id": "lina",
+      "name": "莉娜",
+      "species": "兔子",
+      "personality": "温柔、认真、稍微有点完美主义",
+      "job": "面包店店主",
+      "description": "经营小镇的面包店，擅长根据天气做不同口味的小面包。"
+    },
+    {
+      "id": "otto",
+      "name": "奥托",
+      "species": "河狸",
+      "personality": "健谈、手巧、喜欢修东西",
+      "job": "木匠",
+      "description": "常在小镇里修理木椅、木牌和小桥。"
+    }
+  ],
+  "places": [
+    {
+      "id": "riverside",
+      "name": "河边",
+      "description": "小镇边缘的一条浅浅河流，春天常有落叶和蒲公英漂过。"
+    },
+    {
+      "id": "bakery",
+      "name": "面包店",
+      "description": "莉娜经营的小面包店，窗台上常放着一小篮松果。"
+    },
+    {
+      "id": "windbell_square",
+      "name": "风铃广场",
+      "description": "小镇居民常路过的小广场，木牌旁挂着几串旧风铃。"
+    }
+  ],
+  "relationships": [],
+  "history": [],
+  "note": null
+}
