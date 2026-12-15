@@ -8,6 +8,10 @@
 
 架构以 [docs/WORLD_DATA_ARCHITECTURE.md](docs/WORLD_DATA_ARCHITECTURE.md) 为准。历史分析见 `docs/PROJECT_ANALYSIS.md`，不能当成当前实现事实。
 
+## 云端新镇
+
+用户已选择从第 0 天重新开镇。pinecone-spring 使用 V2，不修改 Seed 标记。正式世界由 Valley 定时任务从独立私有仓库恢复，公开 stories 分支只存展示副本。不得用原开发库的历史覆盖公开 main。原开发库中只推送以 public-main 为基线的干净提交。审阅、停机和补图参见 [云端手册](docs/CLOUD.md)。离线验证另含 `bash cloud/live-smoke.sh`。不要手工调用生产模型测试。
+
 ## 产品定位
 
 松果谷是持续演化的慢节奏 Living World。代码维护事实，大模型生成生活肌理；每日只推进一天并记录一件温暖、轻量、有生活感的小事。避免战争、死亡、阴谋、重大灾难、救世主叙事、强冲突和宏大主线。

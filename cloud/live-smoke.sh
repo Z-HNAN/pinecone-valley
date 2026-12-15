@@ -29,6 +29,8 @@ change_receipt() {
 }
 export ACTION=tick NOTE_AFTER_WORLD_DAYS=1
 fresh
+if GITHUB_RUN_ATTEMPT=2 bash cloud/live.sh; then exit 1; fi
+if GITHUB_EVENT_NAME=workflow_dispatch bash cloud/live.sh; then exit 1; fi
 bash cloud/live.sh
 fresh
 grep -q '"day": 1,' "$root/state/world.json"

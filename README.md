@@ -1,5 +1,7 @@
 # 松果谷 Living World Workflow
 
+[进入松果谷](https://z-hnan.github.io/pinecone-valley/) · [读故事](https://z-hnan.github.io/pinecone-valley/#days) · [认识居民](https://z-hnan.github.io/pinecone-valley/#people) · [原稿与插画](https://github.com/Z-HNAN/pinecone-valley/tree/stories)
+
 松果谷由固定 Workflow 推进：代码维护事实和提交顺序，模型只生成居民计划、每日事件与日报。代码仓库不再保存活跃世界；每个 World 在外部 data root 中拥有自己的世界观、状态、视觉素材和运行产物。
 
 ## 从这里开始
@@ -7,7 +9,7 @@
 每天只发生一件小事。小狐、莉娜和奥托从河边、面包店和风铃广场出发。模型写生活细节，代码决定哪些变化能进入世界。
 
 - [上次跑到了哪里](docs/PREVIEW_TO_MAIN_MERGE.md) · 40 天试运行留下 40 件正式事件和三处新地点，已停机归档。每日插画有交接稿，尚未出图。
-- [云端运行与审阅](docs/CLOUD.md) · GitHub Actions 定时检查，Cloudflare R2 私有保存。人工优先，超时可跳过、选择兴趣或继续等待。
+- [云端运行与审阅](docs/CLOUD.md) · 新镇从第 0 天出发，每 6 小时检查一次，世界私有保存，原稿自动公开。人工审阅超时后优先选择居民兴趣。
 - [世界数据架构](docs/WORLD_DATA_ARCHITECTURE.md) · 当前实现以此为准。[实验记录](docs/experiments/) 保留 V2、V3 和人物声线的探索。
 
 公开版从干净快照起步。文档提到的旧提交和标签仅在原开发库中可查，包括第 109 天的 `archive/legacy-day-109`。公开库不含运行世界和密钥。

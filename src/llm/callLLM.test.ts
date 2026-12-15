@@ -29,3 +29,22 @@ test('DeepSeek adapter retries a successful response with no message content', a
     else process.env.DEEPSEEK_API_KEY = originalKey
   }
 })
+
+test('scheduled request budget counts retries and blocks request 25 before fetch', async t => {
+  const original = { ...process.env }
+  const http = t.mock.method(globalThis, 'fetch', async () =>
+    new Response(JSON.stringify({ error: { message: 'offline fixture' } }), { status: 429 }))
+  Object.assign(process.env, {
+    LLM_MODE: 'real', DEEPSEEK_API_KEY: 'test-key', PINECONE_SCHEDULED: 'true', LOG_LEVEL: 'error',
+  })
+  try {
+    for (let i = 0; i < 12; i++) await assert.rejects(callLLM('fixture'), /429/)
+    await assert.rejects(callLLM('fixture'), /request limit/)
+    assert.equal(http.mock.callCount(), 24)
+  } finally {
+    for (const name of ['LLM_MODE', 'DEEPSEEK_API_KEY', 'PINECONE_SCHEDULED', 'LOG_LEVEL']) {
+      if (original[name] === undefined) delete process.env[name]
+      else process.env[name] = original[name]
+    }
+  }
+})

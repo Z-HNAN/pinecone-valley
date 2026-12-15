@@ -1,51 +1,37 @@
-# 在云端照看松果谷
+# 松果谷 · 运行手册
 
-代码公开，运行记录私有。每次由 GitHub Actions 的临时 Linux 主机取出一个完整 World，运行 Node 24 和 Git，再写回 Cloudflare R2。关机不影响调度。原有 Git 检查点、日报、插画交接文件与快照格式均保留。先沿用这些文件接口，可以避免在 Worker 中重写 Git 和文件系统逻辑。当前没有部署任何云资源。
+[去小镇](https://z-hnan.github.io/pinecone-valley/) · [故事原稿](https://github.com/Z-HNAN/pinecone-valley/tree/stories) · [运行记录](https://github.com/Z-HNAN/pinecone-valley/actions/workflows/valley.yml)
 
-## 如何开镇
+当前世界 pinecone-spring 从第 0 天开始，使用 pinecone-starter-v2，保留其 provisional 标记。没有导入旧档。GitHub Actions 负责定时运行，网页由 GitHub Pages 提供。无需本机在线。[Cloudflare R2 模板](R2.md)仅供另行部署，不要用两套调度推进同一个世界。
 
-1. 先确认开镇设定。两个 Seed 都仍为 provisional。为新世界选一个短 ID，如 `pine-garden`，不要指向旧归档。
-2. 建一个专用的私有 [R2 存储桶](https://developers.cloudflare.com/r2/examples/aws/aws-cli/)，签发仅该桶读写的 S3 密钥。关闭公开访问，限制写入者。归档内有 Git 配置，只恢复可信来源。
-3. 将本项目当前版本复制进独立的**私有** GitHub 仓库。可在临时目录用下列命令准备副本。复制前检查代码，限制可写分支和能手动运行任务的人员。仅复制已发布的版本，不导入原开发仓库的历史。
+## 什么时候更新
+
+北京时间 00:07、06:07、12:07、18:07 计划各运行一次。每个六小时时段最多启动一轮，错过不补。GitHub [定时事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)可能延迟或跳过。等待审阅、记录决策或失败时不推进。不设第 40 天截止。
+
+日常阅读从网页开始。每个世界日对应 reports/day-NNN.md，原文按字节复制到公开 stories 分支。程序拒绝自动覆盖已发布的不同原稿。原始世界、提案、完整快照和绘图任务保存在独立的私有库，仅管理员可读。
+
+## 怎么处理待办
+
+1. 每 10 个世界日检查一次，有未完成的 Note 时推迟。打开[私有收件箱](https://github.com/Z-HNAN/pinecone-valley-world/blob/main/runs/inbox.json)。首次定时运行成功后创建。waiting_note 时会列出候选和 ticket。
+2. 在 [Valley](https://github.com/Z-HNAN/pinecone-valley/actions/workflows/valley.yml) 选择 Run workflow 和 main，填写 ticket，选择 1、2、3 或 skip。新居民需先把参考图上传至私有库 main 分支的 reviews/<ticket>-<编号>.png。不要把候选正文或凭据填入公开任务。
+3. 不处理也可以。关卡当天开始生成后满 48 小时，下一次检查优先采纳首个已有居民兴趣，没有合适的就跳过。自动决策不会新建地点或居民。下一时段继续生成。提案生成失败会保留完成的故事，允许 skip 或超时跳过。
+4. publish 只重新发布私有库已有产物。人工动作和网站部署不读取模型密钥，不运行付费生成。
+
+## 怎么补画
+
+打开[私有插画任务](https://github.com/Z-HNAN/pinecone-valley-world/tree/main/daily-illustrations)，对照同日 Markdown 及私有库 assets/illustration 下的画风和角色图补画。任务中的输出路径相对 World。将最终 PNG 原件放到公开 stories 分支的 art/day-NNN.png，编号和报告完全一致。无需改写原文。公开前检查画面和文件元数据。
+
+执行下列命令可以只更新网站。下一个成功的 Valley 任务也会带上插画。画廊直接读取公开原图，页面部署包只包含图片索引、头像、日记和网页文件。
 
 ```bash
-git clone https://github.com/Z-HNAN/pinecone-valley.git valley-runtime
-cd valley-runtime
-git remote rename origin upstream
-cp cloud/world.yml .github/workflows/world.yml
-git add .github/workflows/world.yml
-git commit -m "Enable private world operations"
-gh repo create valley-runtime --private --source=. --remote=origin --push
+gh workflow run pages.yml -R Z-HNAN/pinecone-valley --ref main
 ```
 
-4. 在私有仓库 Settings → Secrets and variables → Actions 中填写配置。模型 ID 参见 [DeepSeek 模型列表](https://api-docs.deepseek.com/quick_start/pricing/)。
+## 日常维护
 
-|类别|名称|用途|
-|---|---|---|
-|Secrets|R2_ACCOUNT_ID、R2_BUCKET|Cloudflare 账号 ID 与桶名，使用默认辖区端点|
-|Secrets|R2_ACCESS_KEY_ID、R2_SECRET_ACCESS_KEY|R2 S3 凭据|
-|Secrets|DEEPSEEK_API_KEY|文本生成，真实调用产生费用|
-|Variables|WORLD_ID、SEED_ID|新世界 ID、确认后的种子目录名|
-|Variables|LLM_MODEL|例如 deepseek-flash|
-|Variables|ENABLED|只有 true 开启定时推进，手动操作独立可用|
-
-5. 在 Actions → Pinecone Valley → Run workflow 选默认分支，执行 `init` 只创建第 0 天。用 `status` 核对。确认预算后手动 `tick` 验证第一天，最后打开 ENABLED。公开仓库只有离线 CI。模板限制为私有仓库默认分支。
-
-## 平日与待办
-
-[定时事件](https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows#schedule)每小时第 17 分钟检查，可能延迟。RUN_EVERY_HOURS 默认 24，成功启动两天生成的时间至少相隔这么久。每次最多推进一天，错过不补跑。NOTE_AFTER_WORLD_DAYS 默认 10，有未完成 Note 时推迟。MAX_WORLD_DAYS 默认 40，完成后停止推进，可关闭 ENABLED 节约运行分钟。以上数值均为正整数。
-
-在最新一次**成功**运行的 Summary 查看状态，也可以手动运行 status。waiting_note 时阅读三条候选，复制 ticket，在 Run workflow 里填入并选动作。没有额外的消息推送。
-
-- 1、2、3 采纳对应候选。新居民需先将参考 PNG 上传到同桶的 `refs/<WORLD_ID>/<ticket>-<编号>.png`，勾选 image。新地点和已有居民兴趣不勾选。
-- skip 跳过。retry 付费重新生成候选，重新读取 ticket。候选生成失败时保留当天，允许 retry 或 skip。
-- REVIEW_HOURS 默认 48，从关卡当天成功推进的启动时间算起，retry 不延期。无人处理时，REVIEW_POLICY 默认 skip。interest 取列表中首个已有居民兴趣，没有就跳过。hold 无限等待。自动策略不会引入新居民和地点。
-- 决定保存在 runs/review-*.json。处理决定的这一轮只保存，下一次到期 tick 继续调用模型。日报在归档的 reports/，配图交接稿在 daily-illustrations/。
-
-## 停机、备份与恢复
-
-关闭 ENABLED 并等在途任务结束。用 R2 控制台下载 `worlds/<WORLD_ID>.tar.gz` 并独立备份。解包到外部 data root 的 worlds/ 下，用 README 中的 doctor 检查。恢复时保留现有对象副本，将确认过的完整归档放回原键，先 status 再手动 tick。密钥只在执行环境中提供。
-
-模板使用单仓库并发组。R2 [条件写入](https://developers.cloudflare.com/r2/api/s3/api/)拒绝重复初始化或覆盖已变化的对象。冲突时先读 status，再按最新 ticket 处理。不要对同一世界并行部署多个调度器。失败的写回可能丢失刚生成的内容，重复请求也可能重复计费。连续失败请停用调度，检查私有日志、余额、模型、桶权限及 AWS CLI 的条件写入支持。每轮全量下载，有变更时整体替换，适合短周期的小世界。存储桶只保留当前对象，世界内 Git 无法替代异地备份。
-
-离线验收使用 `bash cloud/smoke.sh`，在 Linux 临时目录模拟对象存储，覆盖初始化、防覆盖、打包恢复、候选生成失败与人工跳过。真实云验收需要私有环境和已确认的 Seed。
+- 在公开库新克隆中从 main 建开发分支。用 Node 24 执行 npm ci、npm run typecheck、npm test、npm run regression 和 bash cloud/live-smoke.sh。后两项在临时目录验证，不读写运行世界。合入 main 后下一次定时任务采用新代码。数据结构变更要先在隔离副本验证兼容性。
+- 原始开发库本地 main 与 preview 含未公开的历史。这里用 public-main 单独跟踪公开历史，禁止把原始分支或归档标签全量推到公开库。
+- 私有库 main 是持久化副本，checkpoints 是 World 自身推进前的检查点。每轮在隔离的临时检出中还原二者，结束时原子推送这两个引用。切换公开程序分支不改变世界。不要在运行时手改私有状态。备份应镜像整个私有库，避免只保存上次检查点。
+- 暂停时把公开仓库 Actions 变量 ENABLED 设为 false，并确认在途任务结束。恢复设为 true。只给可信维护者写权限。DEEPSEEK_API_KEY 属于 [Actions Secrets](https://docs.github.com/en/actions/concepts/security/secrets)，仅定时步骤使用。WORLD_SSH_KEY 对应仅授权该私有库写入的部署密钥。两个密钥均不在 Git 或网页中。
+- 运行先在私有库 runs/heartbeat 记录时段和连续未完成次数。单次最多发出 24 个模型 HTTP 请求，含重试。请求数限制不等同于金额上限。连续 3 次未完成后不再调用模型。排查模型、余额和 Git 写权限后，保留时段编号，将第二个数字改为 0 提交到私有 main，等下一时段。请勿用重跑按钮补生成。
+- 写回失败可能产生费用但没有日报。若私有库已保存，只有网站或公开发布失败，直接手动 publish。原文件锁和日志不能保证跨机器完全幂等。公开仓库长期没有活动时也要检查 GitHub 是否停用了定时任务。
