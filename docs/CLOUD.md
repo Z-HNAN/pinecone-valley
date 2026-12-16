@@ -18,7 +18,7 @@ ref 可指定任意本地可解析的完整世界提交。仅使用已提交文�
 
 ## 世界部署
 
-以 [独立世界](https://github.com/Z-HNAN/pinecone-valley-world) 的 .github、engine.lock、world.config.json、AGENTS.md 及补画检查脚本为模板。新世界用下方 init 在外部目录初始化一次，提交 runs/automation.json 和部署文件，推到独立仓库 main。已有世界禁止重新 init。开启 Actions 版 Pages，在世界仓库设置 DEEPSEEK_API_KEY。确认旧调度已停、离线检查通过后启用新调度。不要同时启用 R2 或本机定时任务。
+以 [独立世界](https://github.com/Z-HNAN/pinecone-valley-world) 的 .github、engine.lock、world.config.json、AGENTS.md 及补画检查脚本为模板。新世界用下方 init 在外部目录初始化一次，提交 runs/automation.json 和部署文件，推到独立仓库 main。已有世界禁止重新 init。将世界 Pages 来源设为 gh-pages 分支根目录，并用首次站点构建产物初始化该分支，在世界仓库设置 DEEPSEEK_API_KEY。确认旧调度已停、离线检查通过后启用新调度。不要同时启用 R2 或本机定时任务。
 
 ```bash
 node scripts/cloud.ts --action init --seed pinecone-starter-v2 --world sample --data-root /tmp/new-town

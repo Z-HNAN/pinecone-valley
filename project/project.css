@@ -1,0 +1,48 @@
+*{box-sizing:border-box}
+:root{--green:#254d3e;--rust:#954b22;--line:#dcd6bc;--serif:Georgia,"Songti SC","Noto Serif CJK SC",serif}
+body{width:min(1080px,89%);margin:auto;background:#fcf8ed;color:#514937;font:16px/1.9 system-ui,sans-serif}
+header,nav,.brand,.links,footer{display:flex;align-items:center;gap:1.6rem}
+header,footer{justify-content:space-between;padding:1.3rem 0}
+header{border-bottom:1px solid var(--line)}
+a{color:var(--green);text-decoration:none;font-weight:600}
+a:hover{color:var(--rust);text-decoration:underline;text-underline-offset:.35em}
+.brand{font:700 22px var(--serif);gap:.5rem}
+svg{width:34px;fill:var(--green)}
+nav,footer,.links{font-size:15px}
+.intro,article,.guide{display:grid;grid-template-columns:1.15fr 1fr;gap:6%;align-items:center}
+section{padding:3.2rem 0;border-bottom:1px solid var(--line)}
+.intro{padding:2.2rem 2% 2.8rem}
+img{width:100%;height:auto;display:block}
+.intro img{mix-blend-mode:multiply;mask-image:radial-gradient(ellipse closest-side,black 88%,transparent 100%)}
+small,footer span{color:var(--rust);font:700 14px/1.5 Georgia,serif;letter-spacing:.09em}
+h1,h2,h3{font-family:var(--serif);color:var(--green);line-height:1.32;margin:0}
+h1{font-size:clamp(42px,5vw,68px);margin:.2em 0 .32em;letter-spacing:.01em}
+h2{font-size:clamp(30px,3vw,39px)}
+h3{font-size:25px}
+p{margin:.6rem 0 1.5rem;text-wrap:pretty}
+.intro p{font-size:17px;max-width:29em}
+.links{flex-wrap:wrap;gap:1.45em}
+.links a:not(.button){border-bottom:1px solid var(--line)}
+.button{border-radius:30px;padding:.65em 1.55em;background:var(--green);color:#fffdf4}
+.button:hover{background:#754022;color:white;text-decoration:none}
+article{background:#f0ecd9;border-radius:18px;overflow:hidden;gap:4%}
+article>div{padding:1.6rem 1.8rem 1.6rem 0}
+.map,.map img{height:100%;object-fit:cover}
+.guide{grid-template-columns:1fr 1fr;align-items:start;margin-top:1.7rem}
+.guide h3{font-size:21px}
+pre{margin:0 0 1.5rem;background:#233e33;color:#fff5dc;border-radius:12px;padding:1.4rem 1.7rem;white-space:pre-wrap;overflow-wrap:anywhere;font:15px/1.85 monospace}
+@media(max-width:780px){
+  header{flex-direction:column;gap:.9rem;padding:1rem 0}
+  nav{font-size:14px;gap:1.2rem}
+  .intro,article,.guide{grid-template-columns:1fr;gap:0}
+  .intro{padding:1.2rem 0 2rem}
+  .intro img{grid-row:1;width:min(54vw,240px);margin:auto}
+  .intro p{font-size:16px}
+  h1{font-size:clamp(34px,10vw,49px)}
+  small{font-size:12px}
+  section{padding:2rem 0}
+  article>div{padding:1.2rem}
+  .map,.map img{height:auto}
+  pre{padding:1rem;font-size:13px}
+  .links{gap:1em;font-size:14px}
+}

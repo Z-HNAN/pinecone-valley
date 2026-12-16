@@ -1,4 +1,6 @@
-# 松果谷 Living World Workflow
+# 松果谷引擎 · Pinecone Valley
+
+**[引擎主页](https://z-hnan.github.io/pinecone-valley/)** · [运行指南](https://z-hnan.github.io/pinecone-valley/#run) · [松果谷宇宙](https://z-hnan.github.io/pinecone-valley/#universe) · [进入春日小镇 ↗](https://z-hnan.github.io/pinecone-valley-world/)
 
 [云端部署](docs/CLOUD.md) · [世界数据架构](docs/WORLD_DATA_ARCHITECTURE.md) · Node.js 24
 

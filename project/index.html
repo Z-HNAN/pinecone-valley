@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>松果谷引擎 · Pinecone Valley</title>
+<meta name="description" content="了解松果谷如何让小镇居民一天一天共同生活，试跑引擎，或从松果谷宇宙走进一个独立世界。">
+<meta name="theme-color" content="#fcf8ed">
+<link rel="icon" href="logo.png">
+<link rel="stylesheet" href="project.css">
+</head>
+<body id="top">
+<header>
+  <a class="brand" href="#top"><svg viewBox="0 0 36 35" aria-hidden="true"><path d="M3 30 11 17H7l7-12 7 12h-4l8 13z"/><path d="M20 29 26 19h-3l4-8 5 8h-3l6 10z" fill="#ae6b31"/></svg>松果谷引擎</a>
+  <nav aria-label="项目导航"><a href="#universe">松果谷宇宙</a><a href="#run">运行指南</a><a href="https://github.com/Z-HNAN/pinecone-valley">GitHub ↗</a></nav>
+</header>
+<main>
+<section class="intro">
+  <div><small>Pinecone Valley · Living World Engine</small>
+    <h1>让一座小镇，<br>一天一天长大。</h1>
+    <p>松果谷是一款用 TypeScript 编写的世界模拟引擎。每天，居民们各有打算，镇上发生一件小事。引擎记住谁遇见了谁，语言模型把这一天写成故事。</p>
+    <div class="links"><a class="button" href="#universe">探索松果谷宇宙 ↓</a><a href="#run">本地试跑</a></div>
+  </div>
+  <img src="logo.png" width="1254" height="1254" alt="松果形的山谷里，林间小径通向一座小镇">
+</section>
+<section id="universe">
+  <h2>松果谷宇宙</h2>
+  <p>每个世界都有自己的时间、居民和记忆。选一座小镇，看看那里发生了什么。</p>
+  <article>
+    <a class="map" href="https://z-hnan.github.io/pinecone-valley-world/#map"><img src="map.svg" width="900" height="360" alt="查看春日小镇地图，沿河边走到面包店和风铃广场"></a>
+    <div><small>pinecone-spring</small><h3>春日小镇</h3>
+      <p>小狐、莉娜和奥托最初住下的地方。沿着河边的小路走，听听广场的风铃。</p>
+      <div class="links"><a class="button" href="https://z-hnan.github.io/pinecone-valley-world/">进入小镇 ↗</a><a href="https://z-hnan.github.io/pinecone-valley-world/#days">日历</a><a href="https://z-hnan.github.io/pinecone-valley-world/#art">画廊</a></div>
+    </div>
+  </article>
+</section>
+<section id="run">
+  <h2>运行指南</h2>
+  <div class="guide">
+    <div><h3>在本地试跑十天</h3>
+      <p>准备 Git 和 Node.js 24，在终端运行下方命令。引擎会用模拟模型从种子创建临时世界，逐日校验存档，结束后清理。无需模型密钥。</p>
+    </div>
+    <div><h3>让世界持续生活</h3>
+      <p>世界仓库锁定引擎版本，由自己的 GitHub Actions 定时读取存档、生成日报并发布网站。想补画时，再请 Codex 读取当天的插画任务。</p>
+    </div>
+  </div>
+  <pre tabindex="0"><code>git clone https://github.com/Z-HNAN/pinecone-valley.git
+cd pinecone-valley
+npm ci --ignore-scripts
+npm run simulate -- --seed pinecone-starter-v2 --days 10</code></pre>
+  <div class="links"><a href="https://github.com/Z-HNAN/pinecone-valley/blob/main/docs/CLOUD.md">存档试跑与部署指南 ↗</a><a href="https://github.com/Z-HNAN/pinecone-valley-world">春日小镇仓库 ↗</a></div>
+</section>
+</main>
+<footer><span>Pinecone Valley</span><a href="#top">回到顶部 ↑</a></footer>
+</body>
+</html>
