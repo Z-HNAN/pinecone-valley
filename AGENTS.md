@@ -10,7 +10,7 @@
 
 ## 云端新镇
 
-用户已选择从第 0 天重新开镇。pinecone-spring 使用 V2，不修改 Seed 标记。正式世界由 Valley 定时任务从独立私有仓库恢复，公开 stories 分支只存展示副本。不得用原开发库的历史覆盖公开 main。原开发库中只推送以 public-main 为基线的干净提交。审阅、停机和补图参见 [云端手册](docs/CLOUD.md)。离线验证另含 `bash cloud/live-smoke.sh`。不要手工调用生产模型测试。
+用户已选择从第 0 天重新开镇。pinecone-spring 使用 V2，不修改 Seed 标记。定时任务、插画、密钥与 Pages 均由世界仓库管理。引擎只运行离线 CI，版本发布使用不可移动的 vX.Y.Z 标签。不得用原开发库的历史覆盖公开 main。原开发库中只推送以 public-main 为基线的干净提交。审阅、停机和补图参见 [云端手册](docs/CLOUD.md)。离线验证另含 `bash cloud/live-smoke.sh`。不要手工调用生产模型测试。
 
 ## 产品定位
 

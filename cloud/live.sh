@@ -28,10 +28,8 @@ else
   if [[ -f $image ]]; then export REF_IMAGE="$image"; fi
 fi
 backup=$(vault rev-parse HEAD)
-# Keep the current files, but give runDay the last pre-generation Git checkpoint.
-vault reset -q --mixed origin/checkpoints
 mkdir -p "$world"/{reports,snapshots,proposals,daily-illustrations,reviews}
-export LOG_LEVEL=error RUN_EVERY_HOURS=6 REVIEW_POLICY=interest REVIEW_HOURS=48
+export LOG_LEVEL=error RUN_EVERY_HOURS=6 REVIEW_POLICY=${REVIEW_POLICY:-interest} REVIEW_HOURS=${REVIEW_HOURS:-48}
 export PINECONE_SCHEDULED=true
 unset GITHUB_STEP_SUMMARY
 node scripts/cloud.ts --world "$WORLD_ID" --data-root "$DATA_ROOT" --action "$ACTION" > "$world/runs/inbox.json" 2>"$RUNNER_TEMP/valley.log" || {
@@ -41,5 +39,5 @@ node scripts/cloud.ts --world "$WORLD_ID" --data-root "$DATA_ROOT" --action "$AC
 if [[ $ACTION == tick ]]; then echo "$slot 0" > "$receipt"; fi
 vault add -A
 tree=$(vault write-tree)
-snapshot=$(vault commit-tree "$tree" -p "$backup" -m "Save $ACTION to private storage")
-vault push -q --atomic origin HEAD:refs/heads/checkpoints "$snapshot:refs/heads/main"
+snapshot=$(vault commit-tree "$tree" -p "$backup" -m "Save $ACTION with engine $(git rev-parse --short HEAD)")
+vault push -q origin "$snapshot:refs/heads/main"

@@ -6,7 +6,7 @@ const get = async url => {
 }
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
 const seasons = {spring:'春', summer:'夏', autumn:'秋', winter:'冬'}
-const artUrl = 'https://raw.githubusercontent.com/Z-HNAN/pinecone-valley/stories/art/'
+const artUrl = 'art/'
 const png = story => story.file.replace('.md','.png')
 const link = day => '#day/' + day
 let town, art
@@ -73,7 +73,7 @@ async function render() {
   page.innerHTML = content
   scrollTo(0,0)
 }
-function failed() { page.textContent = '这页暂时没能打开。请刷新，或从下方「翻阅原稿」阅读。' }
+function failed() { page.textContent = '这页暂时没能打开。请刷新，或返回日历。' }
 try {
   town = JSON.parse(await get('town.json'))
   art = new Set((await get('art.txt')).split('\n'))
