@@ -3,7 +3,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['project/**', 'logo.png', 'site/map.svg', '.github/workflows/project.yml']
+    paths: ['project/**', 'logo.png', 'site/map.svg', 'seeds/pinecone-starter-v2/assets/illustration/characters/*/ref.png', '.github/workflows/project.yml']
 permissions:
   contents: read
   pages: write
@@ -22,7 +22,12 @@ jobs:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - run: cp logo.png site/map.svg project/
+      - name: Include the map and the three founding residents
+        run: |
+          cp logo.png site/map.svg project/
+          for id in momo lina otto; do
+            cp "seeds/pinecone-starter-v2/assets/illustration/characters/$id/ref.png" "project/$id.png"
+          done
       - uses: actions/upload-pages-artifact@v5
         with:
           path: project

@@ -46,3 +46,45 @@ pre{margin:0 0 1.5rem;background:#233e33;color:#fff5dc;border-radius:12px;paddin
   pre{padding:1rem;font-size:13px}
   .links{gap:1em;font-size:14px}
 }
+
+#how h2{margin-top:.15em;text-wrap:balance}
+#how h3{margin-top:1.6em}
+#how h3 span{font:italic 24px Georgia;color:var(--rust);margin-right:.4em}
+#how p{max-width:52em}
+.neighbors,.record{display:grid;grid-template-columns:repeat(3,1fr);gap:2em;font-size:15px}
+.neighbors>div{display:flex;gap:1em;align-items:center}
+.neighbors img{width:35%;border-radius:48% 48% 10% 10%;aspect-ratio:1;object-fit:cover}
+.neighbors strong,.outcome strong,dt{display:block;color:var(--green);font-weight:700;font-size:17px}
+.example{min-width:0;border:0;padding:0;margin:0}
+legend{padding:0;font-size:14px;color:#765634}
+.choices{display:flex;gap:.6em;margin:.8em 0}
+.choices label{cursor:pointer;border-radius:30px;color:var(--green);border:1px solid #a7b3a1;padding:.4em 1.35em;font-weight:600}
+.choices label:has(:checked){color:white;background:var(--green);border-color:var(--green)}
+.choices label:focus-within{outline:3px solid #cc8b42;outline-offset:3px}
+.choices input{position:absolute;opacity:0;width:1px;height:1px}
+.outcome{display:none;grid-template-columns:1.55fr 1fr;border-radius:16px;overflow:hidden;background:#f3ead4}
+.example:has([value="solo"]:checked) .solo,.example:has([value="pair"]:checked) .pair,.example:has([value="group"]:checked) .group{display:grid}
+@supports not selector(:has(*)){.outcome{display:grid}.choices{display:none}}
+.outcome>div{padding:1.8rem 2.2rem}
+.outcome>div+div{background:#e6ecdc;font-size:15px}
+.outcome strong+strong{margin-top:.8em}
+.outcome b{color:var(--rust)}
+h4{font:700 27px/1.5 var(--serif);margin:.3em 0;color:#60411e}
+.outcome p{font:18px/2 var(--serif);margin:0}
+.record{margin:1.5em 0 2.5em}
+.record div{border-top:2px solid #8d9f79;padding-top:1em}
+dd{margin:.3em 0 0}
+details{border-top:1px solid var(--line);padding:1rem 0}
+summary{cursor:pointer;color:var(--green);font-weight:650}
+details p:last-child{margin-bottom:0}
+@media(max-width:900px){
+  .neighbors,.record{grid-template-columns:1fr;gap:1em}
+  .neighbors img{width:85px}
+  .outcome{grid-template-columns:1fr}
+  .outcome>div{padding:1.25rem}
+  .outcome p{font-size:17px}
+  #how h3{font-size:21px}
+  nav{flex-wrap:wrap;justify-content:center;gap:.8em}
+  .choices{font-size:14px;gap:.4em}
+  .choices label{padding:.45em .85em}
+}

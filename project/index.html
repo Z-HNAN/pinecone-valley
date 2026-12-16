@@ -12,16 +12,76 @@
 <body id="top">
 <header>
   <a class="brand" href="#top"><svg viewBox="0 0 36 35" aria-hidden="true"><path d="M3 30 11 17H7l7-12 7 12h-4l8 13z"/><path d="M20 29 26 19h-3l4-8 5 8h-3l6 10z" fill="#ae6b31"/></svg>松果谷引擎</a>
-  <nav aria-label="项目导航"><a href="#universe">松果谷宇宙</a><a href="#run">运行指南</a><a href="https://github.com/Z-HNAN/pinecone-valley">GitHub ↗</a></nav>
+  <nav aria-label="项目导航"><a href="#how">运行原理</a><a href="#universe">松果谷宇宙</a><a href="#run">运行指南</a><a href="https://github.com/Z-HNAN/pinecone-valley">GitHub ↗</a></nav>
 </header>
 <main>
 <section class="intro">
   <div><small>Pinecone Valley · Living World Engine</small>
     <h1>让一座小镇，<br>一天一天长大。</h1>
     <p>松果谷是一款用 TypeScript 编写的世界模拟引擎。每天，居民们各有打算，镇上发生一件小事。引擎记住谁遇见了谁，语言模型把这一天写成故事。</p>
-    <div class="links"><a class="button" href="#universe">探索松果谷宇宙 ↓</a><a href="#run">本地试跑</a></div>
+    <div class="links"><a class="button" href="#how">看故事怎样发生 ↓</a><a href="#universe">探索松果谷宇宙</a></div>
   </div>
   <img src="logo.png" width="1254" height="1254" alt="松果形的山谷里，林间小径通向一座小镇">
+</section>
+<section id="how">
+  <small>运行原理 · 春日小镇的一天</small>
+  <h2>三份计划，怎样变成一篇故事？</h2>
+  <p>引擎读回昨天的存档，把日历翻过一页，再按季节抽取天气。松果历每季 30 天，一年 120 天。假设今天是春天，刚下过小雨。</p>
+
+  <h3><span>01</span> 早上，大家各有打算</h3>
+  <p>语言模型根据居民的性格、兴趣、近况和天气，为每人安排一件想做的事。引擎检查有没有漏掉谁，也核对每个人要去的地方是否存在。</p>
+  <div class="neighbors">
+    <div><img loading="lazy" src="momo.png" alt="系着绿围巾的小狐"><div><strong>小狐 · 河边</strong>想看看雨停以后，河面上的圆圈还会不会冒出来。</div></div>
+    <div><img loading="lazy" src="lina.png" alt="穿蓝裙的兔子莉娜"><div><strong>莉娜 · 面包店</strong>想把今天烤得最脆的那块面包边留到休息时吃。</div></div>
+    <div><img loading="lazy" src="otto.png" alt="穿着围裙的河狸奥托"><div><strong>奥托 · 风铃广场</strong>想听听挂着雨珠的风铃，哪一串会先响。</div></div>
+  </div>
+
+  <h3><span>02</span> 从三种可能里，选一件记下来</h3>
+  <p>模型把计划编成三个候选。引擎核对人物、地点和参与人数，再请模型翻看最近 20 天的记录，挑出合乎性格、又有新意的一件。三件都不合适就重写，最多尝试三轮。下面用同一个早晨，演示三种不同的结果。</p>
+  <fieldset class="example">
+    <legend>切换下方候选，看看这一天会留下什么。示例仅供体验，不会写入小镇。</legend>
+    <div class="choices">
+      <label><input type="radio" name="story" value="solo">独处</label>
+      <label><input type="radio" name="story" value="pair" checked>两人相遇</label>
+      <label><input type="radio" name="story" value="group">三人同行</label>
+    </div>
+    <div aria-live="polite">
+      <div class="outcome solo">
+        <div><small>日记节选 · 河边</small><h4>最后一圈涟漪</h4><p>小狐数到第七个圆圈，雨已经停了。等了好一会儿，第八个才从岸边冒出来。他抬起头，一片叶尖还挑着一滴水。</p></div>
+        <div><strong>写入历史</strong>小狐在河边等到雨停，发现了叶尖的水滴。<strong>关系变化</strong>只有小狐在场，关系分保持原样。</div>
+      </div>
+      <div class="outcome pair">
+        <div><small>日记节选 · 河边</small><h4>比雨声还脆</h4><p>莉娜带着面包边坐到小狐身旁。咔嚓。小狐回头看她。莉娜掰了一半递过去，“你听，得从角上咬。”两双耳朵一起竖了起来。</p></div>
+        <div><strong>写入历史</strong>莉娜和小狐在河边分吃面包边，听它咬起来的声音。<strong>关系变化</strong>小狐与莉娜 <b>+1</b>。奥托没有参与，和两人的关系都不变。</div>
+      </div>
+      <div class="outcome group">
+        <div><small>日记节选 · 风铃广场</small><h4>谁先听见了风</h4><p>小狐和莉娜经过广场时，奥托正仰着头。三个脑袋凑成一排，等着风铃响。叮的一声，三只手指向了三个不同的方向。</p></div>
+        <div><strong>写入历史</strong>小狐、莉娜和奥托在广场猜哪串风铃先响。<strong>关系变化</strong>小狐与莉娜、小狐与奥托、莉娜与奥托，三对关系各 <b>+1</b>。</div>
+      </div>
+    </div>
+  </fieldset>
+
+  <h3><span>03</span> 睡前，故事和记忆各有去处</h3>
+  <p>引擎把选中的一件事记入历史，为每一对共同参与的居民增加 1 点关系分。模型据此写成日记。第二天，居民会带着更新后的关系和经历醒来，另外两个候选不会成为回忆。</p>
+  <dl class="record">
+    <div><dt>世界存档</dt><dd>记录日期、天气、居民、地点、关系和历史。每天另存一份完整快照，方便回看或分叉试跑。</dd></div>
+    <div><dt>小镇日记</dt><dd>把事件写成可读的场景。即使日记中提到某种新爱好，它也不会自动成为居民档案的一部分。</dd></div>
+    <div><dt>每日插画</dt><dd>引擎准备绘画说明。收到补画请求后，Codex 参考日记、角色图和场景设定绘图。文字先发布，画好再收进画廊。</dd></div>
+  </dl>
+  <details open>
+    <summary>新邻居、新地点和新兴趣从哪里来？</summary>
+    <p>春日小镇每过 10 个世界日检查一次。如果没有尚未完成的变化，系统会提出候选，等维护者选择或跳过。获准的变化会先露出线索，临近时再做准备，到约定的日子才正式进入存档。</p>
+    <p>例如，莉娜可以先在散步时留意鸟鸣，几天后再把听鸟叫记为兴趣。等待审阅满 48 小时后，下一次检查会优先选一项已有居民的新兴趣，没有就跳过。新居民和地点需要人工同意。</p>
+  </details>
+  <details>
+    <summary>现实中过一天，小镇会过多久？</summary>
+    <p>春日小镇按北京时间每天 00:07、06:07、12:07 和 18:07 计划运行。一次成功推进一个世界日，最多一天四次。等待审阅或记录决定时，日历会停下来。定时任务可能延迟，错过的时段不会补跑。</p>
+  </details>
+  <details>
+    <summary>更新引擎会让小镇重新开始吗？</summary>
+    <p>每个世界都从一份初始设定出发，之后自己保存历史、锁定引擎版本。升级前先在临时副本上试跑，确认兼容并合并升级后，下一天仍从原来的存档继续。</p>
+    <a href="https://github.com/Z-HNAN/pinecone-valley/blob/main/src/runner/runDay.ts">查看一天的运行代码 ↗</a>
+  </details>
 </section>
 <section id="universe">
   <h2>松果谷宇宙</h2>
