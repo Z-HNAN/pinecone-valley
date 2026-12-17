@@ -1,3 +1,4 @@
+import { calendar, calendarLink } from './calendar.js'
 const page = document.querySelector('#page')
 const get = async url => {
   const response = await fetch(url)
@@ -21,35 +22,34 @@ function people(full) {
       ${full && friends.length ? '<small>一起度过的日子<br>' + escape(friends.join('　')) + '</small>' : ''}</div>`
   }).join('') + '</div>'
 }
-function listing(type, index) {
-  const gallery = type === 'art'
+function gallery(index) {
   const entries = town.stories.slice().reverse()
   const start = Math.max(0, Number(index) || 0)
   const cards = entries.slice(start,start+30).map(s => {
     const image = art.has(png(s))
-    return `<a class="${gallery?'card':'row'}" href="${link(s.day)}">
-      ${gallery && image ? '<img loading="lazy" src="' + artUrl + png(s) + '" alt="">' : ''}
-      <small>第 ${s.day} 天</small> <strong>${escape(s.title)}</strong> <small>${gallery ? (image?'看原文':'待补画') : escape(s.weather)}</small></a>`
+    return `<a class="card" href="${link(s.day)}">
+      ${image ? '<img loading="lazy" src="' + artUrl + png(s) + '" alt="">' : ''}
+      <small>第 ${s.day} 天</small> <strong>${escape(s.title)}</strong> <small>${image?'看原文':'待补画'}</small></a>`
   }).join('')
-  const more = offset => '#' + type + '/' + (start+offset)
-  return `<div class="${gallery?'':'list'}"><h1>${gallery?'插画画廊':'小镇日历'}</h1>
-    <div class="${gallery?'grid':''}">${cards || (gallery?'第一幅画，等第一篇故事写完再画。':'日历刚翻开，第一篇故事还没写下。')}</div>
+  const more = offset => '#art/' + (start+offset)
+  return `<div><h1>插画画廊</h1>
+    <div class="grid">${cards || '第一幅画，等第一篇故事写完再画。'}</div>
     <div class="paging">${start ? '<a href="'+more(-30)+'">← 新一些</a>':''}${entries.length > start+30 ? '<a href="'+more(30)+'">早一些 →</a>':''}</div></div>`
 }
 async function story(day) {
   const entry = town.stories.find(s => s.day === day)
-  if (!entry) return listing('days')
+  if (!entry) return calendar(town, undefined, escape)
   const md = await get('reports/' + entry.file)
   const parts = md.split(/^## .+$/m)
   const body = (parts.length > 1 ? parts.slice(1).join('\n') : md).trim()
   const image = art.has(png(entry)) ? '<a href="'+artUrl+png(entry)+'"><img src="'+artUrl+png(entry)+'" alt="当日插画"></a>' : ''
   const date = md.split('\n')[2] || entry.weather
-  return `<article><center class="eyebrow">第 ${day} 天 · ${escape(date)}</center>
+  return `<article><center class="eyebrow"><a href="${calendarLink(day)}">返回日历</a> · 第 ${day} 天 · ${escape(date)}</center>
     <h1>${escape(entry.title)}</h1>${image}
     ${body.split(/\n\s*\n/).map(p => '<p>'+escape(p)+'</p>').join('')}
     <div class="paging">${day>1?'<a href="'+link(day-1)+'">← 前一天</a>':''}
     <a href="reports/${entry.file}">Markdown 原文 ↗</a>
-    ${day<town.day?'<a href="'+link(day+1)+'">后一天 →</a>':'<a href="#days">全部日记 →</a>'}</div></article>`
+    ${day<town.day?'<a href="'+link(day+1)+'">后一天 →</a>':'<a href="#days">小镇日历 →</a>'}</div></article>`
 }
 async function render() {
   const hash = location.hash
@@ -62,7 +62,8 @@ async function render() {
   if (tab === 'people') content = '<h1>住在谷里的人</h1>' + people(true)
   else if (tab === 'map') content = '<h1>在谷里散步</h1><img class="map" src="map.svg" alt="初始三地示意图"><div class="grid">' +
     town.places.map(p => '<div class="card"><h3>'+escape(p.name)+'</h3>'+escape(p.description)+'</div>').join('')+'</div>'
-  else if (tab === 'days' || tab === 'art') content = listing(tab,index)
+  else if (tab === 'days') content = calendar(town, index, escape)
+  else if (tab === 'art') content = gallery(index)
   else if (town.day || tab === 'day') content = await story(tab === 'day' ? Number(index) : town.day)
   else content = `<div class="hero"><img class="logo" src="logo.png" alt="松果谷">
     <div><div class="eyebrow">开镇手记 · 序</div><h1>春天，从风铃广场开始</h1>

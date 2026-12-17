@@ -1,6 +1,6 @@
 {
   "name": "pinecone-valley",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -15,7 +15,7 @@
     "regression": "node --experimental-strip-types scripts/regression.ts",
     "status": "node --experimental-strip-types scripts/status.ts",
     "suggest-note-prompt": "node --experimental-strip-types scripts/suggest-note-prompt.ts",
-    "test": "node --experimental-strip-types --test \"src/**/*.test.ts\"",
+    "test": "node --experimental-strip-types --test \"src/**/*.test.ts\" \"tests/*.test.js\"",
     "world:init": "node --experimental-strip-types scripts/world-init.ts",
     "world:deploy": "node --experimental-strip-types scripts/world-deploy.ts",
     "world:git-init": "node --experimental-strip-types scripts/world-git-init.ts",

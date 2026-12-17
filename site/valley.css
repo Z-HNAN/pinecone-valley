@@ -1,7 +1,7 @@
 *{box-sizing:border-box}
 :root{--ink:#473b2c;--green:#365845;--rust:#a14e27;--rule:#dcd4bf;--paper:#faf6eb}
 body{margin:auto;padding:0 5%;max-width:1170px;color:var(--ink);background:var(--paper);font:16px/1.9 system-ui,sans-serif}
-header,footer,nav,.row,.paging{display:flex;justify-content:space-between;align-items:center;gap:1em}
+header,footer,nav,.paging{display:flex;justify-content:space-between;align-items:center;gap:1em}
 header,footer{padding:24px 0;border-bottom:1px solid var(--rule)}
 footer{margin-top:48px;border-top:1px solid var(--rule);border-bottom:0;color:#756750;font-size:13px}
 a{color:var(--green);text-decoration:none}
@@ -24,10 +24,8 @@ h2{margin:36px 0 18px}
 .card img{width:100%;aspect-ratio:1;object-fit:cover;display:block;border-radius:100% 100% 5px 5px}
 .card h3{font-size:24px;margin:14px 0 4px}
 .card p{font-size:15px;margin:6px 0}
-.card small,.row small{color:var(--rust)}
-.row{padding:16px 2px;border-top:1px solid var(--rule);line-height:1.6}
-.row strong{flex:1}
-article,.list{max-width:730px;margin:auto}
+.card small{color:var(--rust)}
+article{max-width:730px;margin:auto}
 article{font-family:"Songti SC","Noto Serif CJK SC",serif;font-size:18px;line-height:2.15}
 article h1{text-align:center;margin-bottom:30px}
 article p{white-space:pre-line}
@@ -43,6 +41,33 @@ article img,.map{width:100%;border-radius:12px}
  .grid{grid-template-columns:1fr;gap:16px}
  .card img{width:34%;float:left;margin:0 16px 6px 0}
  .card h3{margin-top:0;font-size:21px}
- .row{font-size:15px;gap:.7em}
  article{font-size:17px}
+}
+
+.calendar{max-width:960px;margin:auto}
+.calendar-head,.calendar-foot{display:flex;align-items:center;justify-content:space-between}
+.calendar-head{justify-content:center;gap:clamp(12px,6vw,70px);text-align:center;margin-bottom:20px}
+.calendar-head h1{font-size:clamp(24px,4vw,34px);margin:0}
+.calendar-head>a,.calendar-head>span{border-radius:50%;border:1px solid var(--rule);width:44px;height:44px;font:32px/38px Georgia,serif}
+.calendar-head>span{color:#c5bca9}
+.calendar-head>a:hover{background:#f1ead8}
+.dates{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dates>a,.dates>span{position:relative;min-height:100px;padding:9px 11px;line-height:1.5;border:1px solid var(--rule);border-radius:9px}
+.dates>span{color:#978b76;background:#f5f0e3;border-color:#ece4d2}
+.dates>a{background:#fffdf6}
+.dates b{display:inline-block;font: bold 19px/30px Georgia,serif;text-align:center;min-width:30px;margin-left:-5px}
+.dates svg{position:absolute;top:14px;right:10px;width:20px}
+.dates a span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;overflow-wrap:anywhere;margin-top:6px;font-size:14px}
+.dates a[aria-current]{border-color:var(--rust);background:#fff3df;color:var(--ink)}
+.dates a[aria-current] b,.today-key:before{background:var(--rust);border-radius:50%;color:white}
+.dates a:hover,.dates a:focus-visible{border-color:var(--green);background:#e9efdf;color:var(--green)}
+.calendar-foot{color:#756750;font-size:14px;margin:12px 0}
+.today-key:before{content:"";display:inline-block;width:9px;height:9px;margin-right:7px}
+@media(max-width:720px){
+ .dates{gap:4px}
+ .dates>a,.dates>span{text-align:center;min-height:68px;padding:5px 0;border-radius:6px}
+ .dates b{font-size:17px;margin:0}
+ .dates svg{position:static;display:block;margin:4px auto 0;width:18px}
+ .dates a span{display:none}
+ .calendar-foot{font-size:13px}
 }
