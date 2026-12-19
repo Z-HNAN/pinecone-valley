@@ -10,6 +10,10 @@
 
 Workflow 通过 `data-root + world-id` 选择 World，不能再从项目根目录隐式读取 `db/`、`lore/` 或 `art/`。
 
+## 社区节历与历史兼容性
+
+引擎共享[社区节历](COMMUNITY_STORIES.md)。schemaVersion 仍为 1。history 中的事件可选填 `story`，分别表示节日及筹备（festival）、邀请（invite）、小目标（goal）、推进（progress）或结束（close）。旧存档无需迁移。重载后根据相邻日期的记录推断进度，不从旧摘要猜测未完成的约定。
+
 ## Seed 契约
 
 ```text

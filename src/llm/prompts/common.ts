@@ -1,3 +1,4 @@
+import { storyContext } from '../../story/continuity.ts'
 import type { EventType, HistoryEvent, WorldState } from '../../types/world.ts'
 import type { NotePhase } from '../../notes/getNotePhase.ts'
 import { formatDateLabel } from '../../utils/format.ts'
@@ -165,7 +166,9 @@ export function residentRecencySummary(world: WorldState): string {
 }
 
 export function worldPromptContext(world: WorldState, notePhase: NotePhase | null): string {
+  const story = storyContext(world)
   return [
+    ...(story ? [story] : []),
     `今天是：${formatDateLabel(world.year, world.season, world.dayOfSeason)}`,
     `季节：${world.season}`,
     `天气：${world.weather}`,

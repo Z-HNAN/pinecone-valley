@@ -1,5 +1,6 @@
 import type { WorldState } from '../../types/world.ts'
 import type { NotePhase } from '../../notes/getNotePhase.ts'
+import { socialContext } from './socialContext.ts'
 import { worldPromptContext } from './common.ts'
 
 export function residentPlanPrompt(world: WorldState, lore: string, notePhase: NotePhase | null): string {
@@ -20,6 +21,9 @@ ${lore}
 
 以下是当前动态世界状态，居民、兴趣、地点、关系、note 和历史均以此为准：
 ${worldPromptContext(world, notePhase)}
+
+${socialContext(world, notePhase)}
+各自先想今天自己想做什么。相遇时可以各有偏好，不要提前替对方答应。
 
 ${noteRules}
 

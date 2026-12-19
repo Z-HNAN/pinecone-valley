@@ -1,5 +1,7 @@
+import { candidateStoryRules } from '../../story/continuity.ts'
 import type { ResidentPlan, WorldState } from '../../types/world.ts'
 import type { NotePhase } from '../../notes/getNotePhase.ts'
+import { socialContext } from './socialContext.ts'
 import { worldPromptContext } from './common.ts'
 
 export function dailyEventPrompt(
@@ -29,6 +31,9 @@ ${lore}
 以下是当前动态世界状态，居民、兴趣、地点、关系、note 和历史均以此为准：
 ${worldPromptContext(world, notePhase)}
 
+${socialContext(world, notePhase)}
+若计划允许，用一个候选写两人想法不同，回应让原来的做法发生一点变化。可以开玩笑、婉拒、反过来邀对方试试。另留一个不依赖旧事的新鲜日常。
+
 今日居民个人计划：
 ${JSON.stringify(plans, null, 2)}
 
@@ -47,7 +52,9 @@ ${noteRules}
 5. 不要复刻最近几件历史的核心动作、主要物品或同一烦恼；只换天气、地点或材料仍算重复。若同一居民近期反复围绕职业任务或标志物行动，今天应改选其工作之外的计划，除非存在必须承接的未完事实。候选里不要再次靠固定道具撑起故事。
 6. group 仅在公共地点且非常自然时使用。不要新增居民、地点或重大剧情；仅 arrival/overdue 时允许使用 note payload 中的新居民或地点。
 7. summary 用二到三句话写清楚场景、具体举动以及这一刻的小变化。若有人开口，写出一句简短的原话（用中文引号）和对方的回答或反应，供日报忠实展开；不要只写“他们聊了聊”或空泛感悟。独处时可写人物当下一个具体的念头、轻声自语或身体感受，但不是每天都必须自言自语。至少给出一个和行动有关的细节；休息日可以没有实用成果，不要硬塞行动，也不要杜撰过去经历或凭空决定他人的内心。
-8. 每个候选事件只发生在各自 placeIds 列出的地点；title 和 summary 不得提及其他已有地点，也不要附带尚未发生的下一站计划。不要编造已有状态未记录的旧经历、无名顾客或路人。
+8. 标题和原话不能点名缺席者。仅在独处时，摘要可以用一句简短的内心活动写明想着谁，勿把对方写成在场或知情。每个候选事件只发生在各自 placeIds 列出的地点；title 和 summary 不得提及其他已有地点，也不要附带尚未发生的下一站计划。不要编造已有状态未记录的旧经历、无名顾客或路人。
+
+${candidateStoryRules(world)}
 
 只输出 JSON，不要解释；candidates 必须恰好三个：
 {"candidates":[{"type":"solo | pair | group","title":"事件标题","summary":"二到三句话","residentIds":["居民 id"],"placeIds":["地点 id"]}]}`

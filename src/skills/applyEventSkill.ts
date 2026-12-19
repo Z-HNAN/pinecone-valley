@@ -47,6 +47,7 @@ export function applyEventSkill({ world, event }: ApplyEventSkillInput): WorldSt
     dayOfSeason: world.dayOfSeason,
     weather: world.weather,
     type: event.type,
+    ...(event.story ? { story: event.story } : {}),
     title: event.title,
     summary: event.summary,
     residentIds: [...event.residentIds],

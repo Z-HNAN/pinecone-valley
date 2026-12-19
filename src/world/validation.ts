@@ -1,3 +1,4 @@
+import { festivalWindow } from '../story/calendar.ts'
 import {
   WORLD_SCHEMA_VERSION,
   type HistoryEvent,
@@ -174,6 +175,14 @@ export function validateWorldState(value: unknown): WorldState {
       || (event.type === 'group' && event.residentIds.length < 3)
     ) {
       throw new Error('world history event participant count does not match its type')
+    }
+    if (event.story !== undefined) {
+      const previous = history[index - 1]?.story
+      const valid = event.story === 'festival' ? festivalWindow(event)
+        : !festivalWindow(event) && (event.story === 'invite' || event.story === 'goal'
+          || (event.story === 'progress' && previous === 'goal')
+          || (event.story === 'close' && (previous === 'invite' || previous === 'goal' || previous === 'progress')))
+      if (!valid) throw new Error(`world history contains invalid story transition on day ${event.day}`)
     }
     const date = expectedDate(index + 1)
     if (event.day !== index + 1 || event.year !== date.year || event.season !== date.season || event.dayOfSeason !== date.dayOfSeason) {

@@ -1,3 +1,4 @@
+import { eventQuotes, privateThought } from '../story/references.ts'
 import { callLLM, isMockMode } from '../llm/callLLM.ts'
 import { reportPrompt } from '../llm/prompts/reportPrompt.ts'
 import { reportReviewPrompt } from '../llm/prompts/reportReviewPrompt.ts'
@@ -32,11 +33,13 @@ export function validateReportReferences(report: string, world: WorldState, even
   if (report.trim().split(/\r?\n/)[0]?.trim() !== `## ${event.title}`) {
     throw new Error('Report must start with the exact daily event title as a second-level heading')
   }
-  for (const quote of event.summary.match(/“[^”]+”|「[^」]+」/g) ?? []) {
+  for (const quote of eventQuotes(event.summary)) {
     if (!report.includes(quote)) throw new Error(`Report omitted an event quote: ${quote}`)
   }
+  const thought = privateThought(world, event)
+  const scene = thought ? report.replace(thought, '') : report
   const extraResident = world.residents.find(
-    (resident) => !event.residentIds.includes(resident.id) && report.includes(resident.name),
+    (resident) => !event.residentIds.includes(resident.id) && scene.includes(resident.name),
   )
   if (extraResident) throw new Error(`Report mentions an unlisted resident: ${extraResident.id}`)
   const extraPlace = world.places.find(

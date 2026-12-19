@@ -1,3 +1,6 @@
+import { eventQuotes } from '../story/references.ts'
+import { storyConflict } from '../story/quality.ts'
+import { checkStory } from '../story/continuity.ts'
 import { callLLM, isMockMode } from '../llm/callLLM.ts'
 import { dailyEventPrompt } from '../llm/prompts/dailyEventPrompt.ts'
 import { eventSelectionPrompt } from '../llm/prompts/eventSelectionPrompt.ts'
@@ -100,6 +103,10 @@ export function validateDailyEvent(
     throw new Error('Daily event contains an unknown resident or place')
   }
   const eventText = `${event.title}\n${event.summary}`
+  // The report must reproduce titles and quotes verbatim, but cannot introduce extra speakers.
+  const mandatoryText = [event.title, ...eventQuotes(event.summary)].join('\n')
+  const absent = world.residents.find(r => !event.residentIds!.includes(r.id) && mandatoryText.includes(r.name))
+  if (absent) throw new Error(`Title or quote mentions an unlisted resident: ${absent.id}`)
   const unlistedMention = world.places.find(
     (place) => !event.placeIds!.includes(place.id) && eventText.includes(place.name),
   )
@@ -119,6 +126,7 @@ export function validateDailyEvent(
     throw new Error('A group event must contain at least three residents')
   }
 
+  checkStory(world, event as DailyEvent)
   return event as DailyEvent
 }
 
@@ -175,7 +183,10 @@ export async function dailyEventSkill(input: DailyEventSkillInput): Promise<Dail
         throw new Error(`All candidates rejected: ${selection.reason}`)
       }
       logger.debug('daily-event', `Selected candidate ${selection.index}: ${selection.reason}`)
-      return candidates[selection.index]!
+      const selected = candidates[selection.index]!
+      const conflict = storyConflict(input.world, selected)
+      if (conflict) throw new Error(conflict)
+      return selected
     } catch (error) {
       if (attempt === 2) throw error
       correction = `\n\n上一批候选未通过结构或选题校验：${String(error)}。请完整重写三个不同的候选，具体修正该问题，严格遵守所有规则。`

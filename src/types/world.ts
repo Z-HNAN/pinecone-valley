@@ -26,7 +26,11 @@ export type Relationship = {
   score: number
 }
 
+// The opening day is the identity of a thread. Only selected events are persisted.
+export type StoryAction = 'invite' | 'goal' | 'progress' | 'close' | 'festival'
+
 export type HistoryEvent = {
+  story?: StoryAction
   day: number
   year: number
   season: Season
@@ -106,6 +110,7 @@ export type ResidentPlan = {
 }
 
 export type DailyEvent = {
+  story?: StoryAction
   type: EventType
   title: string
   summary: string

@@ -66,3 +66,13 @@ test('report preserves spoken lines already established in the formal event', ()
     /omitted an event quote/,
   )
 })
+
+test('only one grounded thought may name an absent resident', () => {
+  const thought = { ...event, summary: '莉娜想着回头给小狐留一块。' }
+  const report = '## 窗边小事\n\n莉娜想着回头给小狐留一块。'
+  assert.doesNotThrow(() => validateReportReferences(report, world, thought))
+  assert.throws(() => validateReportReferences(report, world, event), /unlisted resident/)
+  assert.throws(() => validateReportReferences(report + '小狐笑了。', world, thought), /unlisted resident/)
+  assert.throws(() => validateReportReferences(report + '莉娜想着回头给小狐留一块。', world, thought), /unlisted resident/)
+  assert.throws(() => validateReportReferences(report, world, { ...event, summary: '莉娜想着歇一歇。桌上有小狐的杯子。' }), /unlisted resident/)
+})

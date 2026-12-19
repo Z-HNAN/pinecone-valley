@@ -6,6 +6,7 @@ import { eventSelectionPrompt } from './eventSelectionPrompt.ts'
 import { reportPrompt } from './reportPrompt.ts'
 import { reportReviewPrompt } from './reportReviewPrompt.ts'
 import { residentPlanPrompt } from './residentPlanPrompt.ts'
+import { socialContext } from './socialContext.ts'
 
 const world: WorldState = {
   schemaVersion: 1,
@@ -222,4 +223,40 @@ test('report review checks unnamed extra actors and factual drift', () => {
   assert.match(prompt, /即使无名顾客、路人、店员、旁观者也不行/)
   assert.match(prompt, /一位顾客走进来/)
   assert.match(prompt, /日报不能删掉、改掉或只概括为/)
+})
+
+test('solo mentions expire after a meeting or seven events and yield to arrivals', () => {
+  const solo = {
+    day: 1, year: 1, dayOfSeason: 1, season: world.season, weather: '晴',
+    type: 'solo' as const, title: '一小包', summary: '小狐想给莉娜尝尝。',
+    residentIds: ['momo'], placeIds: ['bakery'],
+  }
+  const pair = { ...solo, day: 2, type: 'pair' as const, residentIds: ['momo', 'lina'] }
+  const start = { ...world, history: [solo] }
+  assert.match(socialContext(start, null), /小狐独处时提到莉娜/)
+  assert.equal(socialContext(start, 'arrival'), '')
+  assert.equal(socialContext(start, 'overdue'), '')
+  assert.equal(socialContext({ ...world, history: [solo, pair] }, null), '')
+  const quiet = Array.from({ length: 7 }, (_, i) => ({ ...solo, day: i + 2, summary: '小狐在歇脚。' }))
+  const later = socialContext({ ...world, history: [solo, ...quiet] }, null)
+  assert.match(later, /较少出场的莉娜/)
+  assert.doesNotMatch(later, /独处时提到/)
+})
+
+test('a mention does not encourage another pair during a pair streak', () => {
+  const history = [1, 2, 3, 4].map(day => ({
+    day, year: 1, dayOfSeason: day, season: world.season, weather: '晴',
+    type: day === 1 ? 'solo' as const : 'pair' as const, title: '闲谈',
+    summary: '想起莉娜。', residentIds: day === 1 ? ['momo'] : ['momo', 'otto'], placeIds: ['bakery'],
+  }))
+  const otto = { ...world.residents[0]!, id: 'otto', name: '奥托' }
+  assert.doesNotMatch(socialContext({ ...world, residents: [...world.residents, otto], history }, null), /独处时提到/)
+})
+
+test('report lists every mandatory quote with its original punctuation', () => {
+  const prompt = reportPrompt(world, '', {
+    type: 'solo', title: '第二炉', summary: '莉娜说“雾天皮软些，凉得倒慢”，又说「得再等等。」',
+    residentIds: ['lina'], placeIds: ['bakery'],
+  })
+  assert.ok(prompt.includes('“雾天皮软些，凉得倒慢”\n「得再等等。」'))
 })

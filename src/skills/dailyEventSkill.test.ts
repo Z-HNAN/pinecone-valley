@@ -99,3 +99,12 @@ test('event selection validates index and explicit rejection', () => {
   assert.deepEqual(validateEventSelection({ index: null, reason: '都重复' }, candidates), { index: null, reason: '都重复' })
   assert.throws(() => validateEventSelection({ index: 1, reason: '越界' }, candidates), /valid index/)
 })
+
+test('required report text does not force an absent name into the scene', () => {
+  const input = world(note('resident_interest', {}))
+  input.residents.push({ ...input.residents[0]!, id: 'lina', name: '莉娜' })
+  const solo = { ...event(['momo'], ['riverside']), summary: '小狐想着回头告诉莉娜。' }
+  assert.doesNotThrow(() => validateDailyEvent(solo, input, null))
+  assert.throws(() => validateDailyEvent({ ...solo, title: '莉娜的石子' }, input, null), /unlisted resident/)
+  assert.throws(() => validateDailyEvent({ ...solo, summary: '小狐说：“莉娜也喜欢。”' }, input, null), /unlisted resident/)
+})
