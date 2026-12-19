@@ -6,6 +6,8 @@ import { dayFileName } from '../src/utils/format.ts'
 import { loadWorldBundle } from '../src/world/loadWorldBundle.ts'
 import { validateWorldCheckpoint } from '../src/world/worldGit.ts'
 
+import { observances } from '../src/story/calendar.ts'
+
 const args = parseOptions(process.argv.slice(2))
 const paths = worldPathsFromOptions(args)
 const dest = path.resolve(stringOption(args, 'output', true)!)
@@ -36,9 +38,10 @@ for (const event of history) {
   }
   const target = path.join(dest, 'reports', file)
   await writeFile(target, raw, { flag: 'wx' })
-  stories.push({ day: event.day, title: event.title, weather: event.weather, file })
+  stories.push({ day: event.day, title: event.title, weather: event.weather, residentIds: event.residentIds, placeIds: event.placeIds, file })
 }
-const town = { day, year, season, dayOfSeason, weather, residents, places, relationships, stories }
+const festivals = Object.values(observances).map(({ day, name, custom }) => ({ day, name, custom }))
+const town = { festivals, day, year, season, dayOfSeason, weather, residents, places, relationships, stories }
 await writeFile(path.join(dest, 'town.json'), JSON.stringify(town, null, 2) + '\n')
 
 await writeFile(path.join(dest, 'art.txt'), art.join('\n'))

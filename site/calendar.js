@@ -1,5 +1,4 @@
-// A page follows a 30-day season. Weeks run continuously from the first day
-// of the town, with no Gregorian dates or weekdays in the world state.
+// Six dates per row, five rows in every 30-day season.
 const length = 30
 const names = ['春', '夏', '秋', '冬']
 const seasonOf = day => Math.floor((Math.max(day, 1) - 1) / length)
@@ -13,47 +12,55 @@ const icons = {
   snow: '<path d="M12 2v20M3 7l18 10M3 17 21 7M9 4l3 3 3-3M9 20l3-3 3 3"/>',
   breeze: '<path d="M3 8h11a3 3 0 1 0-3-3M5 12h14M3 16h11a3 3 0 1 1-3 3"/>'
 }
-function weatherIcon(weather) {
+export function weatherIcon(weather) {
   const sunny = /晴|炎热/.test(weather)
   const shape = sunny ? icons.sun : /雪|霜/.test(weather) ? icons.snow :
     /雾|风/.test(weather) ? icons.breeze : icons.cloud + (weather.includes('雨') ? icons.rain : '')
   return `<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="${sunny?'#ad641d':'#58777a'}" stroke-width="1.6" stroke-linecap="round">${shape}</svg>`
 }
 
-export function calendar(town, index, escape) {
+export function seasonIndex(town, index) {
   const latest = seasonOf(town.day)
-  // Old #days/30 links used a reverse offset from the newest story.
+  // Preserve links from the original reverse-chronological archive.
   const requested = /^s\d+$/.test(index) ? Number(index.slice(1)) - 1 :
     /^\d+$/.test(index) ? seasonOf(town.day - Number(index)) : latest
-  const season = requested >= 0 && requested <= latest ? requested : latest
+  return requested >= 0 && requested <= latest + 3 - latest % 4 ? requested : latest
+}
+
+export const dateLabel = day => `第 ${Math.floor(seasonOf(day)/4)+1} 年 · ${names[seasonOf(day)%4]}季第 ${(day-1)%length+1} 日`
+export const flower = '<svg class="flower" aria-hidden="true" viewBox="0 0 24 24"><path fill="#da795d" d="M12 5C18 -3 27 9 19 12C27 17 16 26 12 19C7 27 -3 16 5 12C-3 7 8 -3 12 5"/><circle fill="#ffdf85" cx="12" cy="12" r="3.6"/></svg>'
+export const check = '<svg class="check" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.5 10l3 3 6-6" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+
+export function calendar(town, index, escape, selected = town.day) {
+  const season = seasonIndex(town, index)
   const start = season * length
-  const label = `第 ${Math.floor(season / 4) + 1} 年 · ${names[season % 4]}季`
+  const festival = town.festivals?.[season%4]
   const stories = town.stories.slice(start, start + length)
   const cells = Array.from({length}, (_, i) => {
-    const position = i === 0 ? ` style="grid-column-start:${start % 7 + 1}"` : ''
-    const date = `<b>${i + 1}</b>`
-    const story = stories[i]
-    if (!story) return `<span${position}>${date}</span>`
-    const title = escape(story.title)
-    const description = `${label}第 ${i+1} 日 · ${escape(story.weather)} · ${title}`
-    return `<a${position} href="#day/${story.day}" aria-label="${description}" title="${description}"
-      ${story.day === town.day ? 'aria-current="date"' : ''}>
-      ${date}${weatherIcon(story.weather)}<span>${title}</span></a>`
+    const day = start + i + 1
+    const entry = stories[i]
+    const holiday = festival?.day === i+1 ? festival.name : ''
+    const badge = holiday ? flower + '<strong>'+escape(holiday)+'</strong>' : ''
+    const date = '<b>'+(i+1)+'</b>'
+    if (!entry && !holiday) return '<span>'+date+'</span>'
+    const hint = dateLabel(day) + (holiday ? ' · '+holiday : '') +
+      (entry ? ' · 已记录 · '+entry.weather+' · '+entry.title : ' · 查看节日习俗')
+    return `<a class="${holiday?'fest ':''}${day===selected?'selected':''}" href="#day/${day}"
+      aria-label="${escape(hint)}" title="${escape(hint)}" ${day===town.day?'aria-current="date"':''}>
+      ${date}${badge || weatherIcon(entry.weather)}${entry?check:''}</a>`
   }).join('')
-  function arrow(offset, text, name) {
-    const target = season + offset
-    return target < 0 || target > latest ? `<span aria-hidden="true">${text}</span>` :
-      `<a href="${route(target)}" aria-label="${name}">${text}</a>`
-  }
-  return `<div class="calendar">
-    <div class="calendar-head">
-      ${arrow(-1,'‹','上一季')}
-      <div><div class="eyebrow">小镇日历</div><h1>${label}</h1></div>
-      ${arrow(1,'›','下一季')}
+  const year = Math.floor(season/4)
+  const tabs = names.map((name, i) => `<a class="${i===season%4?'active':''}" href="${route(year*4+i)}">${name}</a>`).join('')
+  const yearStep = (dir, name, glyph) => year+dir>=0 && year+dir<=Math.floor(seasonOf(town.day)/4)
+    ? `<a href="${route(season+dir*4)}" aria-label="${name}">${glyph}</a>` : ''
+  return `<section class="calendar season${season%4}" aria-label="小镇日历">
+    <div class="banner">
+      <div class="year">${yearStep(-1,'上一年','‹')}第 ${year+1} 年${yearStep(1,'下一年','›')}</div>
+      <h1>${names[season%4]}季日历</h1>
+      <div class="seasons" aria-label="选择季节">${tabs}</div>
     </div>
     <div class="dates">${cells}</div>
-    <div class="calendar-foot">
-      ${town.day ? '<span>本季已有 ' + stories.length + ' 篇故事</span>' : '日历刚翻开，第一篇故事还没写下。'}
-      ${season === latest ? (town.day ? '<span class="today-key">今天</span>' : '') : '<a href="#days">回到本季 →</a>'}
-    </div></div>`
+    <div class="legend"><span>${check} 已记录 ${stories.length}/30</span><span>${flower} 节日</span>
+    ${selected!==town.day && town.day ? '<a href="#days">回到今天 ↩</a>' : '<span class="now">今天 · '+(town.day ? names[seasonOf(town.day)%4]+' '+town.dayOfSeason+' 日':'开镇日')+'</span>'}</div>
+    </section>`
 }

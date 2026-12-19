@@ -3,15 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#faf6eb">
-<title>松果谷 · 小镇手记</title>
+<meta name="theme-color" content="#faf8f0">
+<title>松果谷 · 小镇日历</title>
 <link rel="icon" href="logo.png">
 <link rel="stylesheet" href="valley.css">
 <script type="module" src="valley.js"></script>
 </head>
 <body>
-<header><a class="brand" href="#today">松果谷 <small>Pinecone Valley</small></a>
-<nav><a href="#today">今日</a><a href="#days">日历</a><a href="#people">居民</a><a href="#map">地图</a><a href="#art">画廊</a></nav></header>
-<main><div id="clock"></div><section id="page" aria-live="polite">正在翻开小镇手记…</section></main>
-<footer><span>松果谷 · 每天一件小事</span><a href="#days">翻阅日历</a></footer>
+<header><a class="brand" href="#days">
+<svg width="39" height="42" viewBox="0 0 42 44" aria-hidden="true">
+<path fill="#709663" d="M21 13Q19 1 3 4q4 11 18 9M21 13Q26 0 39 4q-3 10-18 9"/>
+<path d="M21 14Q20 6 25 2" stroke="#624932" stroke-width="3" fill="none"/>
+<g fill="#a56231" stroke="#faf8f0" stroke-width="1.6"><path d="M9 26Q11 39 21 43Q32 38 33 26Z"/><path d="M6 19Q5 30 14 35L21 29L28 35Q37 30 36 19Z"/><path d="M9 13Q3 16 6 22L13 26L21 21L29 26L36 22Q38 14 30 13Z"/><path fill="#c68544" d="M9 15Q13 8 21 10Q31 9 33 15L27 19L21 16L15 19Z"/></g></svg>
+松果谷</a>
+<nav aria-label="小镇导览">
+<a href="#days"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18M8 15h3"/></svg>日历</a>
+<a href="#people"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 6 0 0 1 14 0v2M16 5a4 4 0 0 1 0 7m2 3q4 1 4 6"/></svg>居民</a>
+<a href="#map"><svg viewBox="0 0 24 24"><path d="M2 6l7-3 6 3 7-3v15l-7 3-6-3-7 3zM9 3v15m6-12v15"/></svg>地图</a>
+<a href="#art"><svg viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><circle cx="8" cy="9" r="1.5"/><path d="M3 18l6-5 3 3 5-6 5 6"/></svg>画廊</a>
+</nav></header>
+<main id="page">正在翻开小镇手记…</main>
+<footer><span>松果谷 · Pinecone Valley</span><a href="#days">回到今天 ↑</a></footer>
 </body></html>

@@ -1,4 +1,4 @@
-import { calendar, calendarLink } from './calendar.js'
+import { calendar, calendarLink, dateLabel, seasonIndex, weatherIcon, flower } from './calendar.js'
 const page = document.querySelector('#page')
 const get = async url => {
   const response = await fetch(url)
@@ -6,80 +6,124 @@ const get = async url => {
   return response.text()
 }
 const escape = text => String(text).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
-const seasons = {spring:'春', summer:'夏', autumn:'秋', winter:'冬'}
+
 const artUrl = 'art/'
 const png = story => story.file.replace('.md','.png')
 const link = day => '#day/' + day
 let town, art
-function people(full) {
+function people() {
   return '<div class="grid">' + town.residents.map(person => {
     const friends = town.relationships.filter(r => [r.residentAId,r.residentBId].includes(person.id))
       .map(r => town.residents.find(p => p.id !== person.id && [r.residentAId,r.residentBId].includes(p.id))?.name + ' · ' + r.score)
     return `<div class="card"><img loading="lazy" src="portraits/${escape(person.id)}.png" alt="${escape(person.name)}">
       <h3>${escape(person.name)}</h3><small>${escape(person.species)} · ${escape(person.job)}</small>
-      <p>${escape(person.personality)}</p>${full ? '<p>' + escape(person.description) + '</p>' : ''}
-      ${full && person.interests?.length ? '<p>最近喜欢 · ' + escape(person.interests.join('、')) + '</p>' : ''}
-      ${full && friends.length ? '<small>一起度过的日子<br>' + escape(friends.join('　')) + '</small>' : ''}</div>`
+      <p>${escape(person.personality)}</p><p>${escape(person.description)}</p>
+      ${person.interests?.length ? '<p>最近喜欢 · ' + escape(person.interests.join('、')) + '</p>' : ''}
+      ${friends.length ? '<small>一起度过的日子<br>' + escape(friends.join('　')) + '</small>' : ''}${related('residentIds',person.id)}</div>`
   }).join('') + '</div>'
 }
+function related(key,id) {
+  const matches = town.stories.filter(s => s[key]?.includes(id)).reverse()
+  if (!matches.length) return ''
+  return '<details><summary>相关故事 · '+matches.length+'</summary>' +
+    matches.map(s => `<a href="${link(s.day)}">第 ${s.day} 天 · ${escape(s.title)}</a>`).join('')+'</details>'
+}
 function gallery(index) {
-  const entries = town.stories.slice().reverse()
+  const entries = town.stories.filter(s => art.has(png(s))).reverse()
   const start = Math.max(0, Number(index) || 0)
   const cards = entries.slice(start,start+30).map(s => {
-    const image = art.has(png(s))
-    return `<a class="card" href="${link(s.day)}">
-      ${image ? '<img loading="lazy" src="' + artUrl + png(s) + '" alt="">' : ''}
-      <small>第 ${s.day} 天</small> <strong>${escape(s.title)}</strong> <small>${image?'看原文':'待补画'}</small></a>`
+    return `<a class="card illustration" href="${link(s.day)}">
+      <img loading="lazy" src="${artUrl+png(s)}" alt="">
+      <small>第 ${s.day} 天</small> <strong>${escape(s.title)}</strong></a>`
   }).join('')
   const more = offset => '#art/' + (start+offset)
   return `<div><h1>插画画廊</h1>
-    <div class="grid">${cards || '第一幅画，等第一篇故事写完再画。'}</div>
+    <div class="grid">${cards || '还没有插画。'}</div>
     <div class="paging">${start ? '<a href="'+more(-30)+'">← 新一些</a>':''}${entries.length > start+30 ? '<a href="'+more(30)+'">早一些 →</a>':''}</div></div>`
 }
-async function story(day) {
-  const entry = town.stories.find(s => s.day === day)
-  if (!entry) return calendar(town, undefined, escape)
+async function story(entry, festival) {
+  const { day } = entry
   const md = await get('reports/' + entry.file)
   const parts = md.split(/^## .+$/m)
   const body = (parts.length > 1 ? parts.slice(1).join('\n') : md).trim()
-  const image = art.has(png(entry)) ? '<a href="'+artUrl+png(entry)+'"><img src="'+artUrl+png(entry)+'" alt="当日插画"></a>' : ''
-  const date = md.split('\n')[2] || entry.weather
-  return `<article><center class="eyebrow"><a href="${calendarLink(day)}">返回日历</a> · 第 ${day} 天 · ${escape(date)}</center>
-    <h1>${escape(entry.title)}</h1>${image}
+  const image = art.has(png(entry)) ? '<a class="picture" href="'+artUrl+png(entry)+'"><img src="'+artUrl+png(entry)+'" alt="'+escape(entry.title)+'，打开原画"></a>' : ''
+  const occasion = festival ? `<details class="occasion"><summary>${flower}${escape(festival.name)}</summary>
+    <p>${escape(festival.custom)}。</p></details>` : ''
+  const cast = town.residents.filter(r => entry.residentIds?.includes(r.id))
+    .map(r => escape(r.name)).join('、')
+  const places = town.places.filter(p => entry.placeIds?.includes(p.id)).map(p => escape(p.name)).join('、')
+  return `<article>${image}<div class="prose">
+    <div class="meta">${dateLabel(day)} ${weatherIcon(entry.weather)} ${escape(entry.weather)} ${occasion}</div>
+    <h2>${escape(entry.title)}</h2>
+    ${cast ? '<div class="byline">'+cast+'　·　'+places+'</div>' : ''}
     ${body.split(/\n\s*\n/).map(p => '<p>'+escape(p)+'</p>').join('')}
-    <div class="paging">${day>1?'<a href="'+link(day-1)+'">← 前一天</a>':''}
-    <a href="reports/${entry.file}">Markdown 原文 ↗</a>
-    ${day<town.day?'<a href="'+link(day+1)+'">后一天 →</a>':'<a href="#days">小镇日历 →</a>'}</div></article>`
+    <div class="paging"><a href="${calendarLink(day)}" class="back">↑ 日历</a>${day>1?'<a href="'+link(day-1)+'">← 前一天</a>':''}
+    <a href="reports/${entry.file}">原文 ↗</a>
+    ${day<town.day?'<a href="'+link(day+1)+'">后一天 →</a>':''}</div></div></article>`
 }
-async function render() {
-  const hash = location.hash
-  const [tab,index] = (hash.slice(1) || 'today').split('/')
-  for (const a of document.querySelectorAll('nav a')) {
-    if (a.hash === '#' + (tab === 'day' ? 'days' : tab)) a.setAttribute('aria-current','page')
-    else a.removeAttribute('aria-current')
+
+function showCalendar(tab, index) {
+  const requested = tab === 'day' ? Number(index) : 0
+  const route = requested > 0 && Number.isSafeInteger(requested) ? calendarLink(requested).split('/')[1] : index
+  const season = seasonIndex(town, tab === 'today' ? undefined : route)
+  const start = season * 30
+  const festival = town.festivals?.[season%4]
+  const special = start + (festival?.day ?? 0)
+  const day = requested > start && requested <= start+30 && (requested <= town.day || requested===special)
+    ? requested : start < town.day ? Math.min(start+30,town.day) : special
+  const entry = town.stories[day-1]
+  page.innerHTML = calendar(town, 's'+(season+1), escape, day) +
+    '<section id="reading" aria-live="polite" tabindex="-1"></section>'
+  const reading = document.querySelector('#reading')
+  if (entry) {
+    reading.textContent = '正在翻开手记…'
+    story(entry, day === special ? festival : null).then(html => {
+      reading.innerHTML = html
+      if (reading.isConnected && tab === 'day') openReading()
+    }).catch(() => { reading.textContent = '这篇手记暂时无法读取，请刷新重试。'; if (reading.isConnected) openReading() })
+  } else if (festival) {
+    reading.innerHTML = `<div class="preview"><div class="meta">${flower} ${dateLabel(special)} · 节日预告</div>
+      <h2>${escape(festival.name)}</h2><p>${escape(festival.custom)}。</p></div>`
   }
-  let content
-  if (tab === 'people') content = '<h1>住在谷里的人</h1>' + people(true)
-  else if (tab === 'map') content = '<h1>在谷里散步</h1><img class="map" src="map.svg" alt="初始三地示意图"><div class="grid">' +
-    town.places.map(p => '<div class="card"><h3>'+escape(p.name)+'</h3>'+escape(p.description)+'</div>').join('')+'</div>'
-  else if (tab === 'days') content = calendar(town, index, escape)
-  else if (tab === 'art') content = gallery(index)
-  else if (town.day || tab === 'day') content = await story(tab === 'day' ? Number(index) : town.day)
-  else content = `<div class="hero"><img class="logo" src="logo.png" alt="松果谷">
-    <div><div class="eyebrow">开镇手记 · 序</div><h1>春天，从风铃广场开始</h1>
-    <p>沿着河边走，去面包店坐一坐，再到广场听听风铃。<br>三位邻居刚刚安顿好，故事从明天写起。</p>
-    <a class="button" href="#map">沿着小路逛逛 →</a></div></div>
-    <h2>先认识一下邻居</h2>${people(false)}`
-  if (hash !== location.hash) return
-  page.innerHTML = content
-  scrollTo(0,0)
+  document.title = (entry?.title || festival?.name || '小镇日历')+' · 松果谷'
 }
-function failed() { page.textContent = '这页暂时没能打开。请刷新，或返回日历。' }
+
+function render() {
+  const [tab,index] = (location.hash.slice(1) || 'days').split('/')
+  const active = ['people','map','art'].includes(tab) ? tab : 'days'
+  for (const a of document.querySelectorAll('nav a')) {
+    if (a.hash === '#' + active) {
+      a.setAttribute('aria-current','page')
+      document.title = a.textContent+' · 松果谷'
+    } else a.removeAttribute('aria-current')
+  }
+  if (tab === 'people') page.innerHTML = '<h1>住在谷里的人</h1>' + people()
+  else if (tab === 'map') page.innerHTML = '<h1>在谷里散步</h1><img class="map" src="map.svg" alt="初始三地示意图"><div class="grid">' +
+    town.places.map(p => '<div class="card"><h3>'+escape(p.name)+'</h3>'+escape(p.description)+related('placeIds',p.id)+'</div>').join('')+'</div>'
+  else if (tab === 'art') page.innerHTML = gallery(index)
+  else showCalendar(tab,index)
+  if (tab !== 'day') scrollTo(0,0)
+  else if (document.querySelector('.preview')) openReading()
+}
+function openReading() {
+  const reading = document.querySelector('#reading')
+  reading?.focus({preventScroll:true})
+  reading?.scrollIntoView({block:'start'})
+}
 try {
   town = JSON.parse(await get('town.json'))
   art = new Set((await get('art.txt')).split('\n'))
-  document.querySelector('#clock').textContent = '松果历　' + town.year + ' 年 · ' + seasons[town.season] +
-    (town.day ? ' ' + town.dayOfSeason + ' 日' : ' · 开镇日') + '　/　' + town.weather + '　/　' + town.residents.length + ' 位居民'
-  addEventListener('hashchange', () => render().catch(failed))
-  await render()
-} catch { failed() }
+  history.scrollRestoration = 'manual'
+  addEventListener('hashchange', render)
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a')
+    if (a?.classList.contains('back')) {
+      e.preventDefault()
+      scrollTo(0,0)
+    } else if (a?.hash && a.hash === location.hash) {
+      if (a.hash.startsWith('#day/')) openReading()
+      else scrollTo(0,0)
+    }
+  })
+  render()
+} catch { page.textContent = '这页暂时没能打开，请刷新重试。' }
