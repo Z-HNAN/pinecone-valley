@@ -49,3 +49,12 @@ test('a festival is visible before its story and gains a check only on completio
   assert.match(summer, /href="#day\/47"[^>]*河畔集市/)
   assert.doesNotMatch(summer, /邻里日/)
 })
+
+test('each recorded date keeps its pen stroke when the season is revisited', () => {
+  const marks = html => [...html.matchAll(/<svg class="check"[^>]*>\s*<path d="([^"]+)"/g)].map(m => m[1]).slice(0,-1)
+  const first = marks(view(11))
+  assert.equal(first.length, 11)
+  assert.ok(new Set(first).size > 1)
+  assert.deepEqual(marks(view(31, 's1')).slice(0,11), first)
+  assert.deepEqual(marks(view(0)), [])
+})

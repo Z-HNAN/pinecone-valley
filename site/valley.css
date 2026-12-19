@@ -15,8 +15,16 @@ nav a{padding:6px 18px;border-radius:28px;font-size:15px;gap:7px;font-weight:550
 nav svg{width:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 nav a[aria-current],.seasons .active{background:var(--green);color:white}
 h1,h2{margin:8px 0 20px;font-size:clamp(23px,3vw,31px)}
-.calendar{border:1px solid #dcdcc9;border-radius:22px;overflow:hidden;background:#fffef9;box-shadow:0 5px 16px #504b2110}
-.banner{position:relative;isolation:isolate;padding:20px 4%;background:#fbf6dc}
+.calendar{
+ position:relative;margin-top:12px;border:1px solid #cec2a6;border-radius:7px;
+ background:#fffcf1 url(paper.svg);
+ box-shadow:0 3px #f6eedb,0 4px #cfc5af,0 7px #faf4e8,0 8px #d0c6ae,0 12px 22px #46391320
+}
+.calendar:before{
+ content:"";position:absolute;z-index:1;inset:-13px 3% auto;height:31px;
+ background:url(rings.svg) left top / 31px 31px round no-repeat;pointer-events:none
+}
+.banner{border-radius:6px 6px 0 0;overflow:hidden;position:relative;isolation:isolate;padding:28px 4% 20px;background:#fbf6dc}
 .banner:before{content:"";position:absolute;inset:0;background:url(hills.svg) right bottom/cover no-repeat;z-index:-2}
 .season1 .banner:before{filter:hue-rotate(18deg) saturate(1.2)}
 .season2 .banner:before{filter:hue-rotate(-38deg) saturate(1.25)}
@@ -26,21 +34,30 @@ h1,h2{margin:8px 0 20px;font-size:clamp(23px,3vw,31px)}
 .banner h1{font-size:34px;letter-spacing:.06em;line-height:1.4;margin:2px 0 12px}
 .seasons{width:max-content;padding:3px;background:#fffef6cc;border-radius:24px;box-shadow:0 0 0 1px #93896633}
 .seasons a{font-size:14px;font-weight:600;text-align:center;line-height:31px;width:45px;border-radius:22px}
-.dates{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;padding:18px 22px 0}
-.dates>*{display:flex;gap:10px;align-items:center;padding:0 14px;min-height:54px;line-height:1;border:1px solid #ebe9de;border-radius:10px}
-.dates>span{background:#f8f7f1;color:#918f81}
-.dates>a{background:#f0f6e9;border-color:#dce7d3}
-.dates b{font:600 20px/1 Georgia,serif;min-width:22px}
-.dates svg,.meta svg,.legend svg{width:20px;flex:none}
-.dates .check{margin-left:auto;width:18px}
-.check{fill:#528358;stroke:#fff}
-.check circle{stroke:none}
-.dates .fest{background:#fff0df;border-color:#f3cba6;color:#964825;gap:5px}
-.dates strong{font-size:13px;line-height:1.2}
-.dates a.selected{background:var(--green);color:white;border-color:var(--green)}
-.selected .check{fill:#fff;stroke:var(--green)}
-.selected svg:not(.flower,.check){stroke:#fff}
-.dates a:hover{box-shadow:inset 0 0 0 2px #91ad7c}
+.dates{
+ display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:19px 2.2% 0;
+ --line:1px solid #d5cab3;border-left:var(--line);border-top:var(--line)
+}
+.dates>*{
+ position:relative;min-height:68px;line-height:1;padding:8px 11px;
+ border-right:var(--line);border-bottom:var(--line)
+}
+.dates>span{color:#897e6a}
+.dates>a{color:#463f32}
+.dates b{font:600 20px/1 Georgia,serif}
+.dates>*>svg:not(.check),.meta svg{width:19px;flex:none}
+.dates>*>svg:not(.check){position:absolute;top:9px;right:9px}
+.check{fill:#227450;pointer-events:none}
+.dates .check{position:absolute;top:52%;left:50%;width:60px;transform:translate(-50%,-50%) rotate(var(--tilt,0deg))}
+.dates :nth-child(3n) .check{--tilt:-8deg;left:48%;width:54px}
+.dates :nth-child(4n+1) .check{--tilt:7deg;top:49%}
+.dates :nth-child(5n) .check{--tilt:-3deg;left:53%}
+.dates .fest{background:#f3b67029;color:#973f20}
+.dates .fest .check{top:39%;width:45px}
+.dates strong{position:absolute;bottom:6px;right:8px;font-size:13px;line-height:1.2}
+.dates a.selected{background:#ffdc7380;box-shadow:inset 0 0 0 2px #ca9046}
+.dates a:hover{box-shadow:inset 0 0 0 2px #75905c}
+.dates a:focus-visible{z-index:1}
 .legend{padding:13px 24px 15px;font-size:13px;gap:24px;color:#596551}
 .legend span,.meta{gap:7px}
 .legend svg{width:16px}
@@ -66,10 +83,8 @@ details{margin-top:12px;font-size:14px}
 summary{cursor:pointer;color:var(--green)}
 details a{display:block;padding:7px 0;border-bottom:1px dashed var(--rule)}
 @media(max-width:940px){
+ .dates .fest .check{width:37px;top:45%}
  .banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#fbf6dc 0%,#fbf6dcdd 23%,transparent 65%)}
- .dates>*{padding:0 8px;gap:4px}
- .dates .fest{position:relative;align-items:flex-start;padding-top:6px}
- .fest strong{position:absolute;bottom:5px;left:0;width:100%;text-align:center}
 }
 @media(max-width:720px){
  header{flex-direction:column;padding:12px 0;gap:10px}
@@ -77,20 +92,21 @@ details a{display:block;padding:7px 0;border-bottom:1px dashed var(--rule)}
  nav{width:100%;justify-content:space-between;gap:0}
  nav a{padding:6px 9px;gap:4px;font-size:14px}
  nav svg{width:16px}
- .calendar{border-radius:15px}
- .banner{padding:12px 16px}
+ .banner{padding:23px 16px 12px}
+ .dates{margin:12px 2% 0}
+ .dates>*{min-height:63px;padding:5px}
+ .dates b{font-size:16px}
+ .dates :nth-child(n) .check{width:min(10vw,44px);left:55%;top:61%}
+ .dates .fest .check{top:44%;left:59%;width:min(8vw,34px)}
+ .dates svg:not(.check,.flower){display:none}
+ .dates>*>svg.flower{width:12px;top:4px;right:4px}
+ .dates strong{bottom:3px;left:0;right:0;font-size:11px;text-align:center}
+ .dates .fest:has(.check){min-height:80px}
  .banner:before{background-size:auto 100%}
  .banner:after{background:linear-gradient(90deg,#fbf6dc 0%,#fbf6dcdf 26%,transparent 68%)}
  .banner h1{font-size:25px;margin:0 0 7px}
  .year{font-size:12px}
  .seasons a{width:34px;line-height:29px;font-size:13px}
- .dates{padding:10px 9px 0;gap:4px}
- .dates>*{min-height:50px;position:relative;padding:0 3px;justify-content:center;border-radius:7px;gap:2px}
- .dates b{font-size:17px;min-width:auto}
- .dates svg:not(.check,.flower){display:none}
- .dates .check,.dates .flower{width:13px;margin:0}
- .dates .fest{gap:2px;padding-top:5px;min-height:57px}
- .dates strong{font-size:11px;bottom:4px}
  .legend{padding:12px 10px;gap:12px;font-size:12px}
  .legend span{gap:3px}.legend svg{width:14px}
  #reading{margin-top:16px}
@@ -108,13 +124,8 @@ details a{display:block;padding:7px 0;border-bottom:1px dashed var(--rule)}
  .grid:has(.illustration){grid-template-columns:repeat(2,minmax(0,1fr));font-size:14px}
 }
 @media(max-width:400px){
- .dates .fest:has(.check) .flower{display:none}
- .dates .fest{min-height:59px}
+ .dates strong{padding:0 3px;text-wrap:balance}
  .paging{font-size:12px;gap:4px}
-}
-@media(min-width:941px) and (max-width:1080px){
- .dates .fest{padding:0 5px;gap:3px}
- .dates .fest strong{font-size:12px}
 }
 article:not(:has(.picture)) .prose{max-width:760px;margin:auto}
 .byline{color:#667662;font-size:14px;margin-top:-10px}

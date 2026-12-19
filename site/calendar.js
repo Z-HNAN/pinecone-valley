@@ -29,7 +29,17 @@ export function seasonIndex(town, index) {
 
 export const dateLabel = day => `第 ${Math.floor(seasonOf(day)/4)+1} 年 · ${names[seasonOf(day)%4]}季第 ${(day-1)%length+1} 日`
 export const flower = '<svg class="flower" aria-hidden="true" viewBox="0 0 24 24"><path fill="#da795d" d="M12 5C18 -3 27 9 19 12C27 17 16 26 12 19C7 27 -3 16 5 12C-3 7 8 -3 12 5"/><circle fill="#ffdf85" cx="12" cy="12" r="3.6"/></svg>'
-export const check = '<svg class="check" aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="10"/><path d="M5.5 10l3 3 6-6" fill="none" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+// Alternate pen strokes by world day so the ink stays put when revisiting a page.
+const strokes = [
+  'M4 25Q6 21 9 24L19 36Q36 14 61 2Q39 18 23 41Q19 48 16 42Z',
+  'M3 23Q5 20 8 23Q14 30 17 37Q32 18 59 4Q38 20 20 44Q16 48 14 42Z',
+  'M6 19Q7 16 10 19L22 35Q37 15 60 3Q41 18 25 41Q23 45 19 42Z',
+  'M2 27Q2 24 6 24L17 35Q39 10 58 5Q37 18 21 41Q18 45 15 42Z'
+]
+function check(day) {
+  return `<svg class="check" aria-hidden="true" viewBox="0 0 64 48">
+    <path d="${strokes[day % strokes.length]}"/></svg>`
+}
 
 export function calendar(town, index, escape, selected = town.day) {
   const season = seasonIndex(town, index)
@@ -47,7 +57,7 @@ export function calendar(town, index, escape, selected = town.day) {
       (entry ? ' · 已记录 · '+entry.weather+' · '+entry.title : ' · 查看节日习俗')
     return `<a class="${holiday?'fest ':''}${day===selected?'selected':''}" href="#day/${day}"
       aria-label="${escape(hint)}" title="${escape(hint)}" ${day===town.day?'aria-current="date"':''}>
-      ${date}${badge || weatherIcon(entry.weather)}${entry?check:''}</a>`
+      ${date}${badge || weatherIcon(entry.weather)}${entry?check(day):''}</a>`
   }).join('')
   const year = Math.floor(season/4)
   const tabs = names.map((name, i) => `<a class="${i===season%4?'active':''}" href="${route(year*4+i)}">${name}</a>`).join('')
@@ -60,7 +70,7 @@ export function calendar(town, index, escape, selected = town.day) {
       <div class="seasons" aria-label="选择季节">${tabs}</div>
     </div>
     <div class="dates">${cells}</div>
-    <div class="legend"><span>${check} 已记录 ${stories.length}/30</span><span>${flower} 节日</span>
+    <div class="legend"><span>${check(0)} 已记录 ${stories.length}/30</span><span>${flower} 节日</span>
     ${selected!==town.day && town.day ? '<a href="#days">回到今天 ↩</a>' : '<span class="now">今天 · '+(town.day ? names[seasonOf(town.day)%4]+' '+town.dayOfSeason+' 日':'开镇日')+'</span>'}</div>
     </section>`
 }
